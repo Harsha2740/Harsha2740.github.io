@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harsha K V — Mechanical Design Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0f12;
+      --surface: #12161b;
+      --surface-hover: #171d24;
+      --text: #e2e8f0;
+      --heading: #cbd5e1;
+      --muted: #8b98a9;
+      --cyan: #00e5ff;
+      --cyan-dim: rgba(0, 229, 255, 0.1);
+      --border: #222933;
+      --border-bright: #2e3846;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    /* Top Hero Grid matching reference */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .hero-left {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem;
+      position: relative;
+    }
+    .hero-left::before {
+      content: "REV A · DWG NO. H-2026";
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #b8c2cc;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+    .bio {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 56ch;
+      margin-bottom: 1.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #0d1115;
+      border: 1px solid var(--border-bright);
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border-bright);
+      background: #0d1115;
+      padding: 0.48rem 0.85rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: 0.15s ease;
+    }
+    .links a:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Right Technical Spec Box */
+    .hero-right {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .spec-header {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--cyan);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .skills-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .skill-pill {
+      font-family: 'JetBrains Mono', monospace;
+      background: #0d1115;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 3px;
+    }
+    .spec-footer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Projects Section Frame */
+    .projects-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.75rem;
+    }
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--heading);
+    }
+
+    /* Filter Bar */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      background: #0d1115;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    /* Project Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.35rem;
+    }
+    .card {
+      background: #0e1217;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .card.hidden { display: none; }
+
+    /* Dual CAD + Real Photo Split */
+    .dual-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .media-slot {
+      position: relative;
+      height: 170px;
+      background: #080a0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .media-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(12, 15, 18, 0.88);
+      color: var(--cyan);
+      border: 1px solid var(--border-bright);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .media-badge.real { color: #34d399; }
+    .placeholder-txt {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 0.6rem;
+    }
+
+    /* Card Content */
+    .card-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; }
+    .card-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.3rem;
+    }
+    .card-body h3 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.12rem;
+      color: #e2e8f0;
+      margin-bottom: 0.5rem;
+    }
+    .card-body p { font-size: 0.87rem; color: var(--muted); margin-bottom: 0.65rem; }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .card-tags span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      background: var(--surface);
+      color: #cbd5e1;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+    .inspect-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--cyan);
+      margin-top: 0.65rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 11, 0.9);
+      z-index: 100;
+      padding: 1.5rem;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--cyan);
+      border-radius: 6px;
+      max-width: 920px;
+      width: 100%;
+      padding: 1.75rem;
+      position: relative;
+      margin: auto;
+    }
+    .modal h2 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.4rem;
+      padding-right: 2.5rem;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #0d1115;
+      border: 1px solid var(--border-bright);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-media {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .modal-img-box {
+      background: #080a0d;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .modal-img-box img { width: 100%; max-height: 340px; object-fit: contain; display: block; }
+    .modal-img-caption {
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      border-top: 1px solid var(--border);
+    }
+    .modal-details p { margin-bottom: 0.75rem; color: #cbd5e1; font-size: 0.92rem; }
+
+    footer {
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.76rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Grid -->
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="eyebrow">Mechanical Design Engineer · India</div>
+        <h1>Harsha K V</h1>
+        <p class="bio">
+          I turn complex requirements into production-ready mechanisms, EV &amp; motorcycle chassis architectures, welding/verification fixtures, and validated shop-floor prototypes.
+        </p>
+        <div class="hero-actions">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Available for design collaborations</span>
+          </div>
+          <div class="links">
+            <!-- REPLACE YOUR_EMAIL_HERE AND YOUR_LINKEDIN_URL_HERE BELOW -->
+            <a href="mailto:YOUR_EMAIL_HERE">Email</a>
+            <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_URL_HERE" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/Harsha2740" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div>
+          <div class="spec-header">
+            <span>TOOLING &amp; ANALYSIS STACK</span>
+            <span>UNITS: MM</span>
+          </div>
+          <div class="skills-bar">
+            <span class="skill-pill">SolidWorks</span>
+            <span class="skill-pill">CATIA Surfacing &amp; Sheet Metal</span>
+            <span class="skill-pill">AutoCAD</span>
+            <span class="skill-pill">ANSA</span>
+            <span class="skill-pill">Altair HyperMesh</span>
+            <span class="skill-pill">ANSYS Workbench</span>
+            <span class="skill-pill">ASME Y14.5 GD&amp;T</span>
+            <span class="skill-pill">DFMA / DFMEA</span>
+            <span class="skill-pill">CNC / VMC / Wire-EDM</span>
+            <span class="skill-pill">TIG / MIG &amp; Jigs</span>
+            <span class="skill-pill">FDM 3D Printing</span>
+          </div>
+        </div>
+        <div class="spec-footer">
+          <span>TOLERANCE ±0.05 MM</span>
+          <span>BENGALURU, IN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Panel -->
+    <section class="projects-panel">
+      <div class="section-top">
+        <h2 class="section-title">Projects</h2>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All (8)</button>
+          <button class="filter-btn" data-filter="chassis">Chassis &amp; Frames</button>
+          <button class="filter-btn" data-filter="swingarm">Swingarms &amp; Drivetrain</button>
+          <button class="filter-btn" data-filter="tooling">Jigs &amp; Tooling</button>
+          <button class="filter-btn" data-filter="prototyping">Prototyping &amp; Testing</button>
+        </div>
+      </div>
+
+      <div class="grid" id="projectGrid">
+        <!-- 1. Double Cradle & Dual Trellis Chassis -->
+        <article class="card" data-category="chassis"
+          data-title="Double-Cradle &amp; Dual Trellis Motorcycle Mainframes"
+          data-cad="images/01-chassis-cad.jpg"
+          data-real="images/01-chassis-real.jpg"
+          data-challenge="Architect rigid, lightweight tubular steel mainframes across three distinct frame layouts (double-cradle and two trellis variants) while meeting steering-head stiffness, ergonomic packaging, and tube-bending manufacturability."
+          data-approach="Modeled parametric tubular assemblies in SolidWorks/CATIA with mitered fish-mouth joints, gusset reinforcements, and LRA bend data. Validated torsional rigidity, braking/bump load cases, and modal frequencies in ANSYS Workbench."
+          data-outcome="Achieved target steering-head torsional stiffness with optimized tube wall gauges and verified fitment on fabricated prototypes.">
+          <div class="dual-media">
+            <div class="media-slot">
+              <span class="media-badge">3D CAD / FEA</span>
+              <img src="images/01-chassis-cad.jpg" alt="Double cradle and trellis chassis CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="placeholder-txt" style="display:none;">images/01-chassis-cad.jpg</div>
+            </div>
+            <div class="media-slot">
+              <span class="media-badge real
