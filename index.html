@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harsha K V — Mechanical Design, FEA &amp; Prototyping Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-hover: #1a2642;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --border: #26334d;
+      --tag-bg: #1e293b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+    h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 0.5rem; }
+    .bio { color: var(--muted); max-width: 78ch; margin-bottom: 1.25rem; font-size: 0.98rem; }
+    .skills-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.35rem; }
+    .skill-pill {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .links a {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: 0.15s ease;
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Project Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card.hidden { display: none; }
+
+    /* Dual CAD + Real Photo Split */
+    .dual-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .media-slot {
+      position: relative;
+      height: 175px;
+      background: #070b14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .media-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(11, 17, 32, 0.85);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .media-badge.real { color: #34d399; }
+    .placeholder-txt {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 0.75rem;
+    }
+
+    /* Card Content */
+    .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
+    .card-cat { font-size: 0.76rem; color: var(--accent); font-weight: 600; margin-bottom: 0.25rem; }
+    .card-body h3 { font-size: 1.12rem; margin-bottom: 0.5rem; }
+    .card-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.65rem; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+    .card-tags span {
+      font-size: 0.73rem;
+      background: var(--bg);
+      color: #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .inspect-hint {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-top: 0.65rem;
+      font-weight: 500;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 18, 0.88);
+      z-index: 100;
+      padding: 1.5rem;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 920px;
+      width: 100%;
+      padding: 1.75rem;
+      position: relative;
+      margin: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-media {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .modal-img-box {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .modal-img-box img { width: 100%; max-height: 340px; object-fit: contain; display: block; }
+    .modal-img-caption {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .modal-details p { margin-bottom: 0.75rem; color: #cbd5e1; font-size: 0.94rem; }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Mechanical Design · Structural &amp; Modal FEA · DFMA &amp; Tooling</div>
+      <h1>Harsha K V</h1>
+      <p class="bio">
+        Mechanical Design Engineer specializing in two-wheeler &amp; EV chassis architecture, swingarm &amp; suspension systems, CNC billet components, welding/verification fixtures, and end-to-end shop-floor prototyping from CAD to vehicle track validation.
+      </p>
+      <div class="skills-bar">
+        <span class="skill-pill">SolidWorks</span>
+        <span class="skill-pill">CATIA (Surfacing &amp; Sheet Metal)</span>
+        <span class="skill-pill">AutoCAD</span>
+        <span class="skill-pill">ANSA</span>
+        <span class="skill-pill">Altair HyperMesh</span>
+        <span class="skill-pill">ANSYS Workbench</span>
+        <span class="skill-pill">ASME Y14.5 GD&amp;T</span>
+        <span class="skill-pill">DFMA / DFMEA</span>
+        <span class="skill-pill">CNC / VMC / Wire-EDM</span>
+        <span class="skill-pill">TIG / MIG &amp; Jigs</span>
+        <span class="skill-pill">FDM 3D Printing</span>
+      </div>
+      <div class="links">
+        <a href="mailto:your-email@example.com">Email Me</a>
+        <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <!-- Category Filters -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Projects (8)</button>
+      <button class="filter-btn" data-filter="chassis">Chassis &amp; Frames</button>
+      <button class="filter-btn" data-filter="swingarm">Swingarms &amp; Powertrain</button>
+      <button class="filter-btn" data-filter="tooling">Welding &amp; Verification Jigs</button>
+      <button class="filter-btn" data-filter="prototyping">Prototyping, Machining &amp; Testing</button>
+    </div>
+
+    <div class="grid" id="projectGrid">
+
+      <!-- 1. Double Cradle & Dual Trellis Chassis -->
+      <article class="card" data-category="chassis"
+        data-title="Double-Cradle &amp; Dual Trellis Motorcycle Mainframes"
+        data-cad="images/01-chassis-cad.jpg"
+        data-real="images/01-chassis-real.jpg"
+        data-challenge="Architect rigid, lightweight tubular steel mainframes across three distinct frame layouts (double-cradle and two trellis variants) while meeting steering-head stiffness, ergonomic packaging, and tube-bending manufacturability."
+        data-approach="Modeled parametric tubular assemblies in SolidWorks/CATIA with mitered fish-mouth joints, gusset reinforcements, and LRA bend data. Validated torsional rigidity, braking/bump load cases, and modal frequencies in ANSYS Workbench."
+        data-outcome="Achieved target steering-head torsional stiffness with optimized tube wall gauges and verified fitment on fabricated prototypes.">
+        <div class="dual-media">
+          <div class="media-slot">
+            <span class="media-badge">3D CAD / FEA</span>
+            <img src="images/01-chassis-cad.jpg" alt="Double cradle and trellis chassis CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/01-chassis-cad.jpg</div>
+          </div>
+          <div class="media-slot">
+            <span class="media-badge real">Real Hardware</span>
+            <img src="images/01-chassis-real.jpg" alt="Fabricated tubular chassis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/01-chassis-real.jpg</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Chassis &amp; Frames</div>
+          <h3>Double-Cradle &amp; 2x Trellis Chassis Architectures</h3>
+          <p>End-to-end tubular frame design, fish-mouth joint detailing, and structural/modal FEA across double-cradle and two trellis configurations.</p>
+          <div class="card-tags"><span>Tubular Frame</span><span>ANSYS FEA</span><span>LRA Bending</span></div>
+          <div class="inspect-hint">Click to compare CAD vs. Real Hardware &rarr;</div>
+        </div>
+      </article>
+
+      <!-- 2. Structural Battery-Integrated EV Chassis -->
+      <article class="card" data-category="chassis"
+        data-title="EV Structural Battery-Integrated Chassis"
+        data-cad="images/02-ev-chassis-cad.jpg"
+        data-real="images/02-ev-chassis-real.jpg"
+        data-challenge="Integrate a heavy EV battery enclosure directly into the primary load-bearing frame structure without excessive mass penalty, while maintaining IP-rated sealing and crash/drop protection."
+        data-approach="Designed stressed-member mounting interfaces, reinforced sub-frame nodes, and sheet-metal/extruded structural ribs. Executed static structural, harmonic, and transient impact simulations using ANSA, HyperMesh, and ANSYS."
+        data-outcome="Eliminated redundant cradle tubing by utilizing the battery casing as a structural member, increasing frame stiffness-to-weight ratio.">
+        <div class="dual-media">
+          <div class="media-slot">
+            <span class="media-badge">3D CAD / FEA</span>
+            <img src="images/02-ev-chassis-cad.jpg" alt="EV structural battery chassis CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/02-ev-chassis-cad.jpg</div>
+          </div>
+          <div class="media-slot">
+            <span class="media-badge real">Real Hardware</span>
+            <img src="images/02-ev-chassis-real.jpg" alt="EV structural battery frame prototype" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/02-ev-chassis-real.jpg</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Chassis &amp; Frames</div>
+          <h3>EV Structural Battery-Integrated Chassis</h3>
+          <p>Stressed-battery mainframe architecture combining IP-rated enclosure packaging with primary torsional and bending load paths.</p>
+          <div class="card-tags"><span>EV Architecture</span><span>ANSA / HyperMesh</span><span>Sheet Metal</span></div>
+          <div class="inspect-hint">Click to compare CAD vs. Real Hardware &rarr;</div>
+        </div>
+      </article>
+
+      <!-- 3. Swingarm Architectures (H-Type Monoshock, Pipe & CNC Billet) -->
+      <article class="card" data-category="swingarm"
+        data-title="Swingarm Systems: H-Type Monoshock, Pipe &amp; CNC Aluminum Milled"
+        data-cad="images/03-swingarm-cad.jpg"
+        data-real="images/03-swingarm-real.jpg"
+        data-challenge="Develop rear suspension swingarms across multiple manufacturing routes—cost-effective welded pipe designs, high-stiffness H-type monoshock assemblies, and lightweight solid-block CNC aluminum milled swingarms."
+        data-approach="Engineered pivot bearing housings, chain-adjuster slots, and monoshock clevis mounts with strict coaxiality GD&amp;T. Optimized pocket milling on the billet aluminum variant to minimize unsprung mass under cornering and braking loads."
+        data-outcome="Delivered production-ready CAD and physical assemblies across both welded steel and CNC billet aluminum platforms.">
+        <div class="dual-media">
+          <div class="media-slot">
+            <span class="media-badge">3D CAD</span>
+            <img src="images/03-swingarm-cad.jpg" alt="Swingarm CAD models" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/03-swingarm-cad.jpg</div>
+          </div>
+          <div class="media-slot">
+            <span class="media-badge real">Real Hardware</span>
+            <img src="images/03-swingarm-real.jpg" alt="Machined and welded swingarms" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/03-swingarm-real.jpg</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Swingarms &amp; Powertrain</div>
+          <h3>H-Type Monoshock, Pipe &amp; CNC Milled Aluminum Swingarms</h3>
+          <p>Comparative rear-suspension design spanning fabricated pipe swingarms, H-type monoshock layouts, and CNC billet aluminum arms.</p>
+          <div class="card-tags"><span>Monoshock</span><span>CNC Billet</span><span>Unsprung Mass</span></div>
+          <div class="inspect-hint">Click to compare CAD vs. Real Hardware &rarr;</div>
+        </div>
+      </article>
+
+      <!-- 4. CNC Billet Triple Clamps (2 Types) -->
+      <article class="card" data-category="swingarm"
+        data-title="CNC Solid-Block Milled Triple Clamps (2 Variants)"
+        data-cad="images/04-tripleclamp-cad.jpg"
+        data-real="images/04-tripleclamp-real.jpg"
+        data-challenge="Transition upper and lower triple clamps (for 41–50 mm USD and telescopic forks) from casting to solid-block CNC milling to eliminate porosity defects, improve clamping consistency, and remove tooling lead times."
+        data-approach="Designed two distinct triple-clamp geometries with ISO H7/h6 bore fits, pinch-bolt relief slots, steering-stem press-fit interfaces, and underside weight-reduction pockets tailored for 3-axis/VMC tool access."
+        data-outcome="Eliminated casting defects and achieved repeatable fork-tube alignment and clamping torque across prototype and batch builds.">
+        <div class="dual-media">
+          <div class="media-slot">
+            <span class="media-badge">3D CAD</span>
+            <img src="images/04-tripleclamp-cad.jpg" alt="Triple clamp CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/04-tripleclamp-cad.jpg</div>
+          </div>
+          <div class="media-slot">
+            <span class="media-badge real">Real Hardware</span>
+            <img src="images/04-tripleclamp-real.jpg" alt="CNC milled triple clamps" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/04-tripleclamp-real.jpg</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Swingarms &amp; Powertrain</div>
+          <h3>CNC Solid-Block Milled Triple Clamps (2 Types)</h3>
+          <p>DFM conversion from casting to solid-block VMC milling for upper/lower triple clamps with precision fork bore tolerances.</p>
+          <div class="card-tags"><span>DFM Conversion</span><span>ISO Fits</span><span>VMC Milling</span></div>
+          <div class="inspect-hint">Click to compare CAD vs. Real Hardware &rarr;</div>
+        </div>
+      </article>
+
+      <!-- 5. Powertrain Hardware: Motor Mounts, Sprockets & Splines -->
+      <article class="card" data-category="swingarm"
+        data-title="Motor Mounts, Custom Sprockets &amp; Internal/External Splines"
+        data-cad="images/05-powertrain-cad.jpg"
+        data-real="images/05-powertrain-real.jpg"
+        data-challenge="Transmit high peak EV motor torque reliably to the rear wheel while maintaining chain-line alignment and resisting cyclic shock loads."
+        data-approach="Designed high-stiffness motor mounting brackets, tooth-profiled sprockets, and involute/straight-sided internal and external splines specified for wire-EDM, hobbing, and CNC turning/milling workflows."
+        data-outcome="Achieved zero-backlash torque transfer, accurate chain alignment, and durable wear life under hard acceleration testing.">
+        <div class="dual-media">
+          <div class="media-slot">
+            <span class="media-badge">3D CAD</span>
+            <img src="images/05-powertrain-cad.jpg" alt="Motor mounts, sprockets, and splines CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/05-powertrain-cad.jpg</div>
+          </div>
+          <div class="media-slot">
+            <span class="media-badge real">Real Hardware</span>
+            <img src="images/05-powertrain-real.jpg" alt="Machined sprockets, splines, and motor mounts" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/05-powertrain-real.jpg</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Swingarms &amp; Powertrain</div>
+          <h3>Motor Mounts, Sprockets &amp; Internal/External Splines</h3>
+          <p>Torque-transfer components engineered for CNC machining, lathe turning, and wire-EDM manufacturing.</p>
+          <div class="card-tags"><span>Splines</span><span>Wire-EDM</span><span>Powertrain</span></div>
+          <div class="inspect-hint">Click to compare CAD vs. Real Hardware &rarr;</div>
+        </div>
+      </article>
+
+      <!-- 6. Welding Jigs (Chassis, Swingarm & Seat) -->
+      <article class="card" data-category="tooling"
+        data-title="Chassis, Swingarm &amp; Seat Sub-Frame Welding Jigs"
+        data-cad="images/06-weldjig-cad.jpg"
+        data-real="images/06-weldjig-real.jpg"
+        data-challenge="Prevent thermal weld distortion and hold critical steering-head, swingarm-pivot, and seat-rail datums within tight assembly tolerances during tack and full TIG/MIG welding."
+        data-approach="Engineered modular welding fixtures using 3-2-1 locating principles, hardened datum pins for pivot/headstock bores, quick-release toggle clamps, and unobstructed torch-access windows."
+        data-outcome="Enabled repeatable batch fabrication of mainframes, swingarms, and seat sub-frames with minimal post-weld straightening.">
+        <div class="dual-media">
+          <div class="media-slot">
+            <span class="media-badge">Jig CAD</span>
+            <img src="images/06-weldjig-cad.jpg" alt="Chassis and swingarm welding jig CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/06-weldjig-cad.jpg</div>
+          </div>
+          <div class="media-slot">
+            <span class="media-badge real">Shop-Floor Jig</span>
+            <img src="images/06-weldjig-real.jpg" alt="Physical welding fixture" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/06-weldjig-real.jpg</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Welding &amp; Verification Jigs</div>
+          <h3>Chassis, Swingarm &amp; Seat Welding Fixtures</h3>
+          <p>Production and prototype welding jigs featuring 3-2-1 datum locators, toggle clamping, and distortion control.</p>
+          <div class="card-tags"><span>Fixture Design</span><span>GD&amp;T Datums</span><span>TIG / MIG</span></div>
+          <div class="inspect-hint">Click to compare CAD vs. Real Hardware &rarr;</div>
+        </div>
+      </article>
+
+      <!-- 7. Tube Bending Verification Jigs -->
+      <article class="card" data-category="tooling"
+        data-title="CNC Tube-Bending &amp; Go/No-Go Verification Jigs"
+        data-cad="images/07-verifyjig-cad.jpg"
+        data-real="images/07-verifyjig-real.jpg"
+        data-challenge="Verify multi-plane CNC bent chassis tubes rapidly on the shop floor before welding, catching spring-back or rotational errors before they ruin a full frame assembly."
+        data-approach="Designed dedicated inspection and verification gauges directly from LRA (Length-Rotation-Angle) tube-bending data with contoured saddle blocks and end-trim check plates."
+        data-outcome="Cut incoming bent-tube inspection time to seconds per part and eliminated downstream fit-up rework in the main chassis jig.">
+        <div class="dual-media">
+          <div class="media-slot">
+            <span class="media-badge">Gauge CAD</span>
+            <img src="images/07-verifyjig-cad.jpg" alt="Tube bending verification jig CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/07-verifyjig-cad.jpg</div>
+          </div>
+          <div class="media-slot">
+            <span class="media-badge real">Real Gauge</span>
+            <img src="images/07-verifyjig-real.jpg" alt="Physical tube verification fixture" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/07-verifyjig-real.jpg</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Welding &amp; Verification Jigs</div>
+          <h3>Tube-Bending &amp; Assembly Verification Jigs</h3>
+          <p>Shop-floor inspection fixtures built from LRA bending data to validate multi-plane tube geometry prior to welding.</p>
+          <div class="card-tags"><span>LRA Data</span><span>Quality Gauge</span><span>DFMA</span></div>
+          <div class="inspect-hint">Click to compare CAD vs. Real Hardware &rarr;</div>
+        </div>
+      </article>
+
+      <!-- 8. Hands-On Fabrication, FDM 3D Printing & Test Riding -->
+      <article class="card" data-category="prototyping"
+        data-title="Shop-Floor Welding, Machining, FDM 3D Printing &amp; Bike Test Riding"
+        data-cad="images/08-proto-cad.jpg"
+        data-real="images/08-proto-real.jpg"
+        data-challenge="Bridge the gap between digital CAD models and real-world vehicle performance by rapidly building, reworking, and physically testing prototype components."
+        data-approach="Executed hands-on welding assembly work and component reworks; coordinated CNC/VMC, lathe, wire-EDM, and laser-cutting operations; printed functional FDM prototypes (PLA, ABS, PETG, TPU); and conducted real-world test rides to evaluate handling and ergonomics."
+        data-outcome="Accelerated design iteration cycles by catching packaging clearances, assembly ergonomics, and dynamic road feedback firsthand.">
+        <div class="dual-media">
+          <div class="media-slot">
+            <span class="media-badge">CAD / Slicer</span>
+            <img src="images/08-proto-cad.jpg" alt="FDM prototype and assembly CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/08-proto-cad.jpg</div>
+          </div>
+          <div class="media-slot">
+            <span class="media-badge real">Shop &amp; Track</span>
+            <img src="images/08-proto-real.jpg" alt="Welding, FDM printing, and bike testing" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="placeholder-txt" style="display:none;">Add images/08-proto-real.jpg</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Prototyping, Machining &amp; Testing</div>
+          <h3>Shop-Floor Welding, FDM Printing &amp; Test Riding</h3>
+          <p>Hands-on fabrication, machining workflows, FDM prototyping, assembly reworks, and vehicle test-riding validation.</p>
+          <div class="card-tags"><span>FDM 3D Printing</span><span>Welding &amp; Rework</span><span>Test Riding</span></div>
+          <div class="inspect-hint">Click to compare CAD vs. Real Hardware &rarr;</div>
+        </div>
+      </article>
+
+    </div>
+
+    <footer>
+      Harsha K V · Bengaluru, Karnataka, India · All visuals anonymized for confidentiality; detailed CAD/FEA walkthroughs available during technical interviews.
+    </footer>
+  </div>
+
+  <!-- Lightbox / Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+      <h2 id="modalTitle">Project Title</h2>
+      <div class="modal-media">
+        <div class="modal-img-box">
+          <img id="modalCadImg" src="" alt="3D CAD View" />
+          <div class="modal-img-caption">3D CAD / Simulation Model</div>
+        </div>
+        <div class="modal-img-box">
+          <img id="modalRealImg" src="" alt="Real Physical Hardware" />
+          <div class="modal-img-caption">Physical Hardware / Shop-Floor Execution</div>
+        </div>
+      </div>
+      <div class="modal-details">
+        <p><strong>Engineering Challenge:</strong> <span id="modalChallenge"></span></p>
+        <p><strong>Design &amp; Manufacturing Approach:</strong> <span id="modalApproach"></span></p>
+        <p><strong>Key Outcome:</strong> <span id="modalOutcome"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Category filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal inspection
+    const modal = document.getElementById('projectModal');
+    const closeModal = document.getElementById('closeModal');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        document.getElementById('modalTitle').textContent = card.dataset.title;
+        document.getElementById('modalCadImg').src = card.dataset.cad;
+        document.getElementById('modalRealImg').src = card.dataset.real;
+        document.getElementById('modalChallenge').textContent = card.dataset.challenge;
+        document.getElementById('modalApproach').textContent = card.dataset.approach;
+        document.getElementById('modalOutcome').textContent = card.dataset.outcome;
+        modal.classList.add('open');
+      });
+    });
+
+    closeModal.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
