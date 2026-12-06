@@ -1,766 +1,1391 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harsha K V — Mechanical Design Engineer</title>
+  <title>Harsha K V — Mechanical Design &amp; EV Hardware Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090a0f',
+            surface: '#0f121a',
+            card: '#131722',
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg: #0c0f12;
-      --surface: #12161b;
-      --surface-hover: #171d24;
-      --text: #e2e8f0;
-      --heading: #cbd5e1;
-      --muted: #8b98a9;
-      --cyan: #00e5ff;
-      --cyan-dim: rgba(0, 229, 255, 0.1);
-      --border: #222933;
-      --border-bright: #2e3846;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 40px 40px;
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .container { max-width: 1180px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-
-    /* Top Hero Grid matching reference */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
-    }
-    .hero-left {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2rem;
-      position: relative;
-    }
-    .hero-left::before {
-      content: "REV A · DWG NO. H-2026";
-      position: absolute;
-      top: 12px;
-      right: 16px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-    }
-    .eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--cyan);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-    h1 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 3rem;
-      font-weight: 700;
-      line-height: 1.05;
-      color: #b8c2cc;
-      letter-spacing: 0.02em;
-      margin-bottom: 1rem;
-    }
-    .bio {
-      color: var(--muted);
-      font-size: 0.96rem;
-      max-width: 56ch;
-      margin-bottom: 1.5rem;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: #0d1115;
-      border: 1px solid var(--border-bright);
-      padding: 0.45rem 0.9rem;
-      border-radius: 4px;
-      font-size: 0.82rem;
-      color: var(--text);
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-    }
-    .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .links a {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--text);
-      text-decoration: none;
-      border: 1px solid var(--border-bright);
-      background: #0d1115;
-      padding: 0.48rem 0.85rem;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      transition: 0.15s ease;
-    }
-    .links a:hover { border-color: var(--cyan); color: var(--cyan); }
-
-    /* Right Technical Spec Box */
-    .hero-right {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .spec-header {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--cyan);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.6rem;
-      margin-bottom: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-    }
-    .skills-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-    .skill-pill {
-      font-family: 'JetBrains Mono', monospace;
-      background: #0d1115;
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      font-size: 0.72rem;
-      padding: 0.25rem 0.55rem;
-      border-radius: 3px;
-    }
-    .spec-footer {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding-top: 0.65rem;
-      display: flex;
-      justify-content: space-between;
+      background-color: #090a0f;
+      color: #f1f5f9;
+      overflow-x: hidden;
     }
 
-    /* Projects Section Frame */
-    .projects-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.75rem;
-    }
-    .section-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .section-title {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--heading);
-    }
-
-    /* Filter Bar */
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .filter-btn {
-      font-family: 'JetBrains Mono', monospace;
-      background: #0d1115;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.75rem;
-      border-radius: 4px;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--cyan-dim);
-      color: var(--cyan);
-      border-color: var(--cyan);
-    }
-
-    /* Project Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 1.35rem;
-    }
-    .card {
-      background: #0e1217;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      cursor: pointer;
-    }
-    .card:hover { transform: translateY(-2px); border-color: var(--cyan); }
-    .card.hidden { display: none; }
-
-    /* Dual CAD + Real Photo Split */
-    .dual-media {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .media-slot {
-      position: relative;
-      height: 170px;
-      background: #080a0d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .media-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .media-badge {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      font-family: 'JetBrains Mono', monospace;
-      background: rgba(12, 15, 18, 0.88);
-      color: var(--cyan);
-      border: 1px solid var(--border-bright);
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      padding: 2px 6px;
-      border-radius: 3px;
-      text-transform: uppercase;
-      z-index: 2;
-    }
-    .media-badge.real { color: #34d399; }
-    .placeholder-txt {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--muted);
-      font-size: 0.7rem;
-      text-align: center;
-      padding: 0.6rem;
-    }
-
-    /* Card Content */
-    .card-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; }
-    .card-cat {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.3rem;
-    }
-    .card-body h3 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.12rem;
-      color: #e2e8f0;
-      margin-bottom: 0.5rem;
-    }
-    .card-body p { font-size: 0.87rem; color: var(--muted); margin-bottom: 0.65rem; }
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: auto;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-    }
-    .card-tags span {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.69rem;
-      background: var(--surface);
-      color: #cbd5e1;
-      padding: 2px 7px;
-      border-radius: 3px;
-      border: 1px solid var(--border);
-    }
-    .inspect-hint {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.73rem;
-      color: var(--cyan);
-      margin-top: 0.65rem;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      display: none;
+    /* Ambient Studio Lighting */
+    .ambient-glow {
       position: fixed;
       inset: 0;
-      background: rgba(6, 8, 11, 0.9);
-      z-index: 100;
-      padding: 1.5rem;
-      overflow-y: auto;
-      align-items: flex-start;
-      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.09), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(99, 102, 241, 0.08), transparent 44%);
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--cyan);
-      border-radius: 6px;
-      max-width: 920px;
-      width: 100%;
-      padding: 1.75rem;
-      position: relative;
-      margin: auto;
-    }
-    .modal h2 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.4rem;
-      padding-right: 2.5rem;
-    }
-    .modal-close {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: #0d1115;
-      border: 1px solid var(--border-bright);
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 4px;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-    .modal-media {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-      margin: 1.25rem 0;
-    }
-    .modal-img-box {
-      background: #080a0d;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .modal-img-box img { width: 100%; max-height: 340px; object-fit: contain; display: block; }
-    .modal-img-caption {
-      font-family: 'JetBrains Mono', monospace;
-      padding: 0.5rem 0.75rem;
-      font-size: 0.75rem;
-      color: var(--cyan);
-      border-top: 1px solid var(--border);
-    }
-    .modal-details p { margin-bottom: 0.75rem; color: #cbd5e1; font-size: 0.92rem; }
 
-    footer {
-      font-family: 'JetBrains Mono', monospace;
-      margin-top: 2.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.76rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.5rem;
+    /* Glass Panels & Bento Cards */
+    .glass-nav {
+      background: rgba(15, 18, 26, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
+
+    .bento-card {
+      background: linear-gradient(155deg, rgba(21, 26, 38, 0.92), rgba(11, 14, 21, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 22px 44px -15px rgba(0, 0, 0, 0.75), 0 0 28px -6px rgba(56, 189, 248, 0.14);
+    }
+
+    /* Mechanical Kinematics Animations */
+    @keyframes swingarmPivot {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes steeringSweep {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes sprocketSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes chainMove {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -24; }
+    }
+    @keyframes printHeadMove {
+      0%, 100% { transform: translateX(-22px); }
+      50% { transform: translateX(22px); }
+    }
+    @keyframes layerBuild {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes weldSpark {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    @keyframes loadPulse {
+      0%, 100% { opacity: 0.45; transform: translateY(0px); }
+      50% { opacity: 1; transform: translateY(3px); }
+    }
+
+    .anim-swingarm {
+      transform-origin: 48px 118px;
+      animation: swingarmPivot 3.6s ease-in-out infinite;
+    }
+    .anim-steering {
+      transform-origin: 266px 76px;
+      animation: steeringSweep 3.2s ease-in-out infinite;
+    }
+    #monoshockAssembly, #shockCoilGroup {
+      transform-box: fill-box;
+    }
+    .anim-sprocket {
+      transform-origin: 185px 86px;
+      animation: sprocketSpin 5.5s linear infinite;
+    }
+    .anim-pinion {
+      transform-origin: 84px 86px;
+      animation: sprocketSpin 2.4s linear infinite;
+    }
+    .anim-chain {
+      animation: chainMove 0.75s linear infinite;
+    }
+    .anim-nozzle {
+      animation: printHeadMove 2.6s ease-in-out infinite;
+    }
+    .anim-print-part {
+      transform-origin: 245px 128px;
+      animation: layerBuild 5.2s ease-in-out infinite;
+    }
+    .anim-spark {
+      transform-origin: 96px 74px;
+      animation: weldSpark 1.4s ease-in-out infinite;
+    }
+    .anim-load {
+      animation: loadPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Interactive Before/After CAD vs Hardware Slider */
+    .compare-container {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      background: #080b10;
+    }
+
+    .modal-compare {
+      height: 330px;
+    }
+
+    @media (max-width: 640px) {
+      .modal-compare {
+        height: 240px;
+      }
+    }
+
+    .compare-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .compare-layer img,
+    .compare-layer svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .compare-top {
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.95);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid #38bdf8;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      z-index: 11;
+    }
+
+    /* Profile Ring */
+    .profile-ring {
+      background: conic-gradient(from 180deg at 50% 50%, #38bdf8 0deg, #10b981 140deg, #818cf8 260deg, #38bdf8 360deg);
+      padding: 2.5px;
+      border-radius: 26px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #090a0f; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
   </style>
 </head>
-<body>
-  <div class="container">
-    <!-- Hero Grid -->
-    <div class="hero-grid">
-      <div class="hero-left">
-        <div class="eyebrow">Mechanical Design Engineer · India</div>
-        <h1>Harsha K V</h1>
-        <p class="bio">
-          I turn complex requirements into production-ready mechanisms, EV &amp; motorcycle chassis architectures, welding/verification fixtures, and validated shop-floor prototypes.
-        </p>
-        <div class="hero-actions">
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span>Available for design collaborations</span>
-          </div>
-          <div class="links">
-            <!-- REPLACE YOUR_EMAIL_HERE AND YOUR_LINKEDIN_URL_HERE BELOW -->
-            <a href="mailto:YOUR_EMAIL_HERE">Email</a>
-            <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_URL_HERE" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/Harsha2740" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
+<body class="antialiased selection:bg-sky-400/20 selection:text-sky-300">
+  <div class="ambient-glow"></div>
+
+  <!-- Floating Top Glass Navigation Pill -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4">
+    <nav class="glass-nav max-w-4xl mx-auto rounded-full px-4 py-2.5 flex items-center justify-between shadow-2xl">
+      <a href="#intro" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-sky-400 to-emerald-400 text-slate-950 font-display font-bold text-sm flex items-center justify-center shadow-md">
+          HK
+        </span>
+        <span class="font-display font-semibold text-sm tracking-tight text-white group-hover:text-sky-300 transition">
+          Harsha K V
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#intro" class="hover:text-white transition">Intro</a>
+        <a href="#capabilities" class="hover:text-white transition">Kinematics &amp; Stack</a>
+        <a href="#projects" class="hover:text-white transition">CAD-to-Hardware</a>
+        <a href="#pipeline" class="hover:text-white transition">Concept-to-Road</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
       </div>
 
-      <div class="hero-right">
-        <div>
-          <div class="spec-header">
-            <span>TOOLING &amp; ANALYSIS STACK</span>
-            <span>UNITS: MM</span>
+      <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-white text-slate-950 hover:bg-sky-300 text-xs font-semibold transition shadow-sm">
+        Let's Connect
+      </a>
+    </nav>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-20 space-y-24">
+
+    <!-- 1. HERO & PROFILE INTRO SECTION -->
+    <section id="intro" class="scroll-mt-28">
+      <div class="bento-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left: Profile Portrait Card & Upload Preview Tester -->
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div class="profile-ring shadow-2xl w-56 h-64 sm:w-64 sm:h-72">
+              <div class="w-full h-full rounded-[23.5px] bg-[#0c0f16] overflow-hidden relative flex items-center justify-center">
+                <img id="profileImage" src="./images/profile.jpg" alt="Harsha K V — Mechanical Design Engineer"
+                     class="w-full h-full object-cover object-center"
+                     onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='flex';" />
+
+                <!-- Stylized Engineer Portrait Fallback -->
+                <div id="profileFallback" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-b from-slate-800/75 via-slate-900 to-[#090c12] p-5 text-center">
+                  <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-sky-400/20 to-emerald-400/20 border border-sky-400/35 flex items-center justify-center mb-3 shadow-inner">
+                    <svg class="w-12 h-12 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                  </div>
+                  <span class="font-display font-bold text-white text-base tracking-tight">Harsha K V</span>
+                  <span class="font-mono text-[11px] text-sky-400 mt-0.5">./images/profile.jpg</span>
+                </div>
+
+                <!-- Floating Location Chip -->
+                <div class="absolute bottom-3 inset-x-3 glass-nav rounded-xl px-3 py-1.5 flex items-center justify-between text-[11px]">
+                  <span class="text-slate-300 font-medium">Bengaluru, India</span>
+                  <span class="font-mono text-emerald-400">4.5+ YRS EXP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Profile Photo Tester & Reset -->
+            <div class="mt-3.5 flex items-center gap-2">
+              <label class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 hover:text-white cursor-pointer transition">
+                <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+                <span>Preview Photo</span>
+                <input type="file" id="photoUploadInput" accept="image/*" class="hidden" />
+              </label>
+              <button type="button" id="resetPhotoBtn" onclick="resetProfilePhoto()" title="Reset to ./images/profile.jpg" class="px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-slate-400 hover:text-white transition">
+                Reset
+              </button>
+            </div>
           </div>
-          <div class="skills-bar">
-            <span class="skill-pill">SolidWorks</span>
-            <span class="skill-pill">CATIA Surfacing &amp; Sheet Metal</span>
-            <span class="skill-pill">AutoCAD</span>
-            <span class="skill-pill">ANSA</span>
-            <span class="skill-pill">Altair HyperMesh</span>
-            <span class="skill-pill">ANSYS Workbench</span>
-            <span class="skill-pill">ASME Y14.5 GD&amp;T</span>
-            <span class="skill-pill">DFMA / DFMEA</span>
-            <span class="skill-pill">CNC / VMC / Wire-EDM</span>
-            <span class="skill-pill">TIG / MIG &amp; Jigs</span>
-            <span class="skill-pill">FDM 3D Printing</span>
+
+          <!-- Right: Personal Narrative & Quick Actions -->
+          <div class="lg:col-span-8 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Bengaluru, Karnataka, India · Mechanical Design, EV &amp; CAE Engineer</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+                Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-emerald-300">Harsha K V</span>.
+              </h1>
+              <p class="text-lg sm:text-xl text-slate-200 font-medium">
+                Mechanical Design Engineer turning clean-sheet vehicle concepts into road-tested hardware.
+              </p>
+              <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                Based in Bengaluru, India, I design EV chassis structures, CNC billet swingarms and triple clamps, drivetrain splines and sprockets, 3-2-1 welding and tube-verification fixtures, and FDM prototypes—taking hardware from initial layout to structural FEA, shop-floor build, and real-world test riding.
+              </p>
+            </div>
+
+            <!-- Action Buttons with Direct Links & Clipboard Copy -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+              <a href="#projects" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-300 text-slate-950 font-semibold text-sm hover:opacity-95 transition shadow-lg shadow-sky-500/20 flex items-center gap-2">
+                <span>Explore 8 Builds</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+                </svg>
+              </a>
+
+              <button type="button" onclick="copyText('harshakv001@gmail.com', 'Email')" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-white transition">
+                Copy Email
+              </button>
+
+              <a href="mailto:harshakv001@gmail.com" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-white transition">
+                Email ↗
+              </a>
+
+              <button type="button" onclick="copyText('+91 6360707065', 'Phone')" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-white transition">
+                Copy +91 6360707065
+              </button>
+
+              <a href="tel:+916360707065" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-white transition">
+                Call ↗
+              </a>
+
+              <a href="https://www.linkedin.com/in/harsha-k-v-a74135155/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-white transition">
+                LinkedIn ↗
+              </a>
+            </div>
+
+            <!-- 3 Modern Highlight Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-left">
+                <div class="font-display text-xl font-bold text-white">EV &amp; Chassis</div>
+                <div class="text-xs text-slate-400 mt-0.5">Trellis, Double-Cradle &amp; Stressed Battery Frames</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-left">
+                <div class="font-display text-xl font-bold text-sky-300">CNC &amp; Kinematics</div>
+                <div class="text-xs text-slate-400 mt-0.5">Billet Swingarms, Triple Clamps &amp; Involute Splines</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-left">
+                <div class="font-display text-xl font-bold text-emerald-300">Shop-to-Track</div>
+                <div class="text-xs text-slate-400 mt-0.5">3-2-1 Jigs, FDM 3D Printing &amp; Test Riding</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="spec-footer">
-          <span>TOLERANCE ±0.05 MM</span>
-          <span>BENGALURU, IN</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Projects Panel -->
-    <section class="projects-panel">
-      <div class="section-top">
-        <h2 class="section-title">Projects</h2>
-        <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">All (8)</button>
-          <button class="filter-btn" data-filter="chassis">Chassis &amp; Frames</button>
-          <button class="filter-btn" data-filter="swingarm">Swingarms &amp; Drivetrain</button>
-          <button class="filter-btn" data-filter="tooling">Jigs &amp; Tooling</button>
-          <button class="filter-btn" data-filter="prototyping">Prototyping &amp; Testing</button>
-        </div>
-      </div>
-
-      <div class="grid" id="projectGrid">
-        <!-- 1. Double Cradle & Dual Trellis Chassis -->
-        <article class="card" data-category="chassis"
-          data-title="Double-Cradle &amp; Dual Trellis Motorcycle Mainframes"
-          data-cad="images/01-chassis-cad.jpg"
-          data-real="images/01-chassis-real.jpg"
-          data-challenge="Architect rigid, lightweight tubular steel mainframes across three distinct frame layouts (double-cradle and two trellis variants) while meeting steering-head stiffness, ergonomic packaging, and tube-bending manufacturability."
-          data-approach="Modeled parametric tubular assemblies in SolidWorks/CATIA with mitered fish-mouth joints, gusset reinforcements, and LRA bend data. Validated torsional rigidity, braking/bump load cases, and modal frequencies in ANSYS Workbench."
-          data-outcome="Achieved target steering-head torsional stiffness with optimized tube wall gauges and verified fitment on fabricated prototypes.">
-          <div class="dual-media">
-            <div class="media-slot">
-              <span class="media-badge">3D CAD / FEA</span>
-              <img src="images/01-chassis-cad.jpg" alt="Double cradle and trellis chassis CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/01-chassis-cad.jpg</div>
-            </div>
-            <div class="media-slot">
-              <span class="media-badge real">Real Hardware</span>
-              <img src="images/01-chassis-real.jpg" alt="Fabricated tubular chassis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/01-chassis-real.jpg</div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-cat">01 // Chassis &amp; Frames</div>
-            <h3>Double-Cradle &amp; 2x Trellis Chassis Architectures</h3>
-            <p>End-to-end tubular frame design, fish-mouth joint detailing, and structural/modal FEA across double-cradle and two trellis configurations.</p>
-            <div class="card-tags"><span>Tubular Frame</span><span>ANSYS FEA</span><span>LRA Bending</span></div>
-            <div class="inspect-hint">[INSPECT CAD VS. HARDWARE &rarr;]</div>
-          </div>
-        </article>
-
-        <!-- 2. Structural Battery-Integrated EV Chassis -->
-        <article class="card" data-category="chassis"
-          data-title="EV Structural Battery-Integrated Chassis"
-          data-cad="images/02-ev-chassis-cad.jpg"
-          data-real="images/02-ev-chassis-real.jpg"
-          data-challenge="Integrate a heavy EV battery enclosure directly into the primary load-bearing frame structure without excessive mass penalty, while maintaining IP-rated sealing and crash/drop protection."
-          data-approach="Designed stressed-member mounting interfaces, reinforced sub-frame nodes, and sheet-metal/extruded structural ribs. Executed static structural, harmonic, and transient impact simulations using ANSA, HyperMesh, and ANSYS."
-          data-outcome="Eliminated redundant cradle tubing by utilizing the battery casing as a structural member, increasing frame stiffness-to-weight ratio.">
-          <div class="dual-media">
-            <div class="media-slot">
-              <span class="media-badge">3D CAD / FEA</span>
-              <img src="images/02-ev-chassis-cad.jpg" alt="EV structural battery chassis CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/02-ev-chassis-cad.jpg</div>
-            </div>
-            <div class="media-slot">
-              <span class="media-badge real">Real Hardware</span>
-              <img src="images/02-ev-chassis-real.jpg" alt="EV structural battery frame prototype" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/02-ev-chassis-real.jpg</div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-cat">02 // Chassis &amp; Frames</div>
-            <h3>EV Structural Battery-Integrated Chassis</h3>
-            <p>Stressed-battery mainframe architecture combining IP-rated enclosure packaging with primary torsional and bending load paths.</p>
-            <div class="card-tags"><span>EV Architecture</span><span>ANSA / HyperMesh</span><span>Sheet Metal</span></div>
-            <div class="inspect-hint">[INSPECT CAD VS. HARDWARE &rarr;]</div>
-          </div>
-        </article>
-
-        <!-- 3. Swingarm Architectures -->
-        <article class="card" data-category="swingarm"
-          data-title="Swingarm Systems: H-Type Monoshock, Pipe &amp; CNC Aluminum Milled"
-          data-cad="images/03-swingarm-cad.jpg"
-          data-real="images/03-swingarm-real.jpg"
-          data-challenge="Develop rear suspension swingarms across multiple manufacturing routes—cost-effective welded pipe designs, high-stiffness H-type monoshock assemblies, and lightweight solid-block CNC aluminum milled swingarms."
-          data-approach="Engineered pivot bearing housings, chain-adjuster slots, and monoshock clevis mounts with strict coaxiality GD&amp;T. Optimized pocket milling on the billet aluminum variant to minimize unsprung mass under cornering and braking loads."
-          data-outcome="Delivered production-ready CAD and physical assemblies across both welded steel and CNC billet aluminum platforms.">
-          <div class="dual-media">
-            <div class="media-slot">
-              <span class="media-badge">3D CAD</span>
-              <img src="images/03-swingarm-cad.jpg" alt="Swingarm CAD models" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/03-swingarm-cad.jpg</div>
-            </div>
-            <div class="media-slot">
-              <span class="media-badge real">Real Hardware</span>
-              <img src="images/03-swingarm-real.jpg" alt="Machined and welded swingarms" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/03-swingarm-real.jpg</div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-cat">03 // Swingarms &amp; Drivetrain</div>
-            <h3>H-Type Monoshock, Pipe &amp; CNC Milled Aluminum Swingarms</h3>
-            <p>Comparative rear-suspension design spanning fabricated pipe swingarms, H-type monoshock layouts, and CNC billet aluminum arms.</p>
-            <div class="card-tags"><span>Monoshock</span><span>CNC Billet</span><span>Unsprung Mass</span></div>
-            <div class="inspect-hint">[INSPECT CAD VS. HARDWARE &rarr;]</div>
-          </div>
-        </article>
-
-        <!-- 4. CNC Billet Triple Clamps -->
-        <article class="card" data-category="swingarm"
-          data-title="CNC Solid-Block Milled Triple Clamps (2 Variants)"
-          data-cad="images/04-tripleclamp-cad.jpg"
-          data-real="images/04-tripleclamp-real.jpg"
-          data-challenge="Transition upper and lower triple clamps (for 41–50 mm USD and telescopic forks) from casting to solid-block CNC milling to eliminate porosity defects, improve clamping consistency, and remove tooling lead times."
-          data-approach="Designed two distinct triple-clamp geometries with ISO H7/h6 bore fits, pinch-bolt relief slots, steering-stem press-fit interfaces, and underside weight-reduction pockets tailored for 3-axis/VMC tool access."
-          data-outcome="Eliminated casting defects and achieved repeatable fork-tube alignment and clamping torque across prototype and batch builds.">
-          <div class="dual-media">
-            <div class="media-slot">
-              <span class="media-badge">3D CAD</span>
-              <img src="images/04-tripleclamp-cad.jpg" alt="Triple clamp CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/04-tripleclamp-cad.jpg</div>
-            </div>
-            <div class="media-slot">
-              <span class="media-badge real">Real Hardware</span>
-              <img src="images/04-tripleclamp-real.jpg" alt="CNC milled triple clamps" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/04-tripleclamp-real.jpg</div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-cat">04 // Swingarms &amp; Drivetrain</div>
-            <h3>CNC Solid-Block Milled Triple Clamps (2 Types)</h3>
-            <p>DFM conversion from casting to solid-block VMC milling for upper/lower triple clamps with precision fork bore tolerances.</p>
-            <div class="card-tags"><span>DFM Conversion</span><span>ISO Fits</span><span>VMC Milling</span></div>
-            <div class="inspect-hint">[INSPECT CAD VS. HARDWARE &rarr;]</div>
-          </div>
-        </article>
-
-        <!-- 5. Powertrain Hardware -->
-        <article class="card" data-category="swingarm"
-          data-title="Motor Mounts, Custom Sprockets &amp; Internal/External Splines"
-          data-cad="images/05-powertrain-cad.jpg"
-          data-real="images/05-powertrain-real.jpg"
-          data-challenge="Transmit high peak EV motor torque reliably to the rear wheel while maintaining chain-line alignment and resisting cyclic shock loads."
-          data-approach="Designed high-stiffness motor mounting brackets, tooth-profiled sprockets, and involute/straight-sided internal and external splines specified for wire-EDM, hobbing, and CNC turning/milling workflows."
-          data-outcome="Achieved zero-backlash torque transfer, accurate chain alignment, and durable wear life under hard acceleration testing.">
-          <div class="dual-media">
-            <div class="media-slot">
-              <span class="media-badge">3D CAD</span>
-              <img src="images/05-powertrain-cad.jpg" alt="Motor mounts, sprockets, and splines CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/05-powertrain-cad.jpg</div>
-            </div>
-            <div class="media-slot">
-              <span class="media-badge real">Real Hardware</span>
-              <img src="images/05-powertrain-real.jpg" alt="Machined sprockets, splines, and motor mounts" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/05-powertrain-real.jpg</div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-cat">05 // Swingarms &amp; Drivetrain</div>
-            <h3>Motor Mounts, Sprockets &amp; Internal/External Splines</h3>
-            <p>Torque-transfer components engineered for CNC machining, lathe turning, and wire-EDM manufacturing.</p>
-            <div class="card-tags"><span>Splines</span><span>Wire-EDM</span><span>Powertrain</span></div>
-            <div class="inspect-hint">[INSPECT CAD VS. HARDWARE &rarr;]</div>
-          </div>
-        </article>
-
-        <!-- 6. Welding Jigs -->
-        <article class="card" data-category="tooling"
-          data-title="Chassis, Swingarm &amp; Seat Sub-Frame Welding Jigs"
-          data-cad="images/06-weldjig-cad.jpg"
-          data-real="images/06-weldjig-real.jpg"
-          data-challenge="Prevent thermal weld distortion and hold critical steering-head, swingarm-pivot, and seat-rail datums within tight assembly tolerances during tack and full TIG/MIG welding."
-          data-approach="Engineered modular welding fixtures using 3-2-1 locating principles, hardened datum pins for pivot/headstock bores, quick-release toggle clamps, and unobstructed torch-access windows."
-          data-outcome="Enabled repeatable batch fabrication of mainframes, swingarms, and seat sub-frames with minimal post-weld straightening.">
-          <div class="dual-media">
-            <div class="media-slot">
-              <span class="media-badge">Jig CAD</span>
-              <img src="images/06-weldjig-cad.jpg" alt="Chassis and swingarm welding jig CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/06-weldjig-cad.jpg</div>
-            </div>
-            <div class="media-slot">
-              <span class="media-badge real">Shop-Floor Jig</span>
-              <img src="images/06-weldjig-real.jpg" alt="Physical welding fixture" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/06-weldjig-real.jpg</div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-cat">06 // Jigs &amp; Tooling</div>
-            <h3>Chassis, Swingarm &amp; Seat Welding Fixtures</h3>
-            <p>Production and prototype welding jigs featuring 3-2-1 datum locators, toggle clamping, and distortion control.</p>
-            <div class="card-tags"><span>Fixture Design</span><span>GD&amp;T Datums</span><span>TIG / MIG</span></div>
-            <div class="inspect-hint">[INSPECT CAD VS. HARDWARE &rarr;]</div>
-          </div>
-        </article>
-
-        <!-- 7. Tube Bending Verification Jigs -->
-        <article class="card" data-category="tooling"
-          data-title="CNC Tube-Bending &amp; Go/No-Go Verification Jigs"
-          data-cad="images/07-verifyjig-cad.jpg"
-          data-real="images/07-verifyjig-real.jpg"
-          data-challenge="Verify multi-plane CNC bent chassis tubes rapidly on the shop floor before welding, catching spring-back or rotational errors before they ruin a full frame assembly."
-          data-approach="Designed dedicated inspection and verification gauges directly from LRA (Length-Rotation-Angle) tube-bending data with contoured saddle blocks and end-trim check plates."
-          data-outcome="Cut incoming bent-tube inspection time to seconds per part and eliminated downstream fit-up rework in the main chassis jig.">
-          <div class="dual-media">
-            <div class="media-slot">
-              <span class="media-badge">Gauge CAD</span>
-              <img src="images/07-verifyjig-cad.jpg" alt="Tube bending verification jig CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/07-verifyjig-cad.jpg</div>
-            </div>
-            <div class="media-slot">
-              <span class="media-badge real">Real Gauge</span>
-              <img src="images/07-verifyjig-real.jpg" alt="Physical tube verification fixture" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/07-verifyjig-real.jpg</div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-cat">07 // Jigs &amp; Tooling</div>
-            <h3>Tube-Bending &amp; Assembly Verification Jigs</h3>
-            <p>Shop-floor inspection fixtures built from LRA bending data to validate multi-plane tube geometry prior to welding.</p>
-            <div class="card-tags"><span>LRA Data</span><span>Quality Gauge</span><span>DFMA</span></div>
-            <div class="inspect-hint">[INSPECT CAD VS. HARDWARE &rarr;]</div>
-          </div>
-        </article>
-
-        <!-- 8. Hands-On Fabrication, FDM 3D Printing & Test Riding -->
-        <article class="card" data-category="prototyping"
-          data-title="Shop-Floor Welding, Machining, FDM 3D Printing &amp; Bike Test Riding"
-          data-cad="images/08-proto-cad.jpg"
-          data-real="images/08-proto-real.jpg"
-          data-challenge="Bridge the gap between digital CAD models and real-world vehicle performance by rapidly building, reworking, and physically testing prototype components."
-          data-approach="Executed hands-on welding assembly work and component reworks; coordinated CNC/VMC, lathe, wire-EDM, and laser-cutting operations; printed functional FDM prototypes (PLA, ABS, PETG, TPU); and conducted real-world test rides to evaluate handling and ergonomics."
-          data-outcome="Accelerated design iteration cycles by catching packaging clearances, assembly ergonomics, and dynamic road feedback firsthand.">
-          <div class="dual-media">
-            <div class="media-slot">
-              <span class="media-badge">CAD / Slicer</span>
-              <img src="images/08-proto-cad.jpg" alt="FDM prototype and assembly CAD" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/08-proto-cad.jpg</div>
-            </div>
-            <div class="media-slot">
-              <span class="media-badge real">Shop &amp; Track</span>
-              <img src="images/08-proto-real.jpg" alt="Welding, FDM printing, and bike testing" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="placeholder-txt" style="display:none;">images/08-proto-real.jpg</div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-cat">08 // Prototyping &amp; Testing</div>
-            <h3>Shop-Floor Welding, FDM Printing &amp; Test Riding</h3>
-            <p>Hands-on fabrication, machining workflows, FDM prototyping, assembly reworks, and vehicle test-riding validation.</p>
-            <div class="card-tags"><span>FDM 3D Printing</span><span>Welding &amp; Rework</span><span>Test Riding</span></div>
-            <div class="inspect-hint">[INSPECT CAD VS. HARDWARE &rarr;]</div>
-          </div>
-        </article>
       </div>
     </section>
 
-    <footer>
-      <span>HARSHA K V // MECHANICAL DESIGN &amp; CAE PORTFOLIO</span>
-      <span>NON-CONFIDENTIAL VISUALS · DETAILED WALKTHROUGHS ON REQUEST</span>
-    </footer>
-  </div>
-
-  <!-- Lightbox / Detail Modal -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
-      <h2 id="modalTitle">Project Title</h2>
-      <div class="modal-media">
-        <div class="modal-img-box">
-          <img id="modalCadImg" src="" alt="3D CAD View" />
-          <div class="modal-img-caption">VIEW A // 3D CAD &amp; SIMULATION MODEL</div>
+    <!-- 2. INTERACTIVE SVG ENGINEERING ANIMATIONS SHOWCASE -->
+    <section id="capabilities" class="scroll-mt-28 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">01 // Live Mechanical Kinematics &amp; Stack</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Interactive Engineering Animations</h2>
         </div>
-        <div class="modal-img-box">
-          <img id="modalRealImg" src="" alt="Real Physical Hardware" />
-          <div class="modal-img-caption">VIEW B // PHYSICAL HARDWARE &amp; SHOP-FLOOR BUILD</div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Live mechanical motion studies covering a continuously linked monoshock swingarm, steering triple clamp sweep, splined sprocket drive, and shop-floor fabrication.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- ANIMATION 1: Billet Monoshock Swingarm (Kinematic Linkage Solver) -->
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div class="rounded-2xl bg-[#080b10] border border-white/[0.07] p-3 overflow-hidden relative">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1 px-1">
+              <span class="text-sky-400">KINEMATICS-01 // BILLET MONOSHOCK SWINGARM</span>
+              <span class="text-emerald-400">PINNED LINKAGE SOLVER</span>
+            </div>
+            <svg viewBox="0 0 360 155" class="w-full h-36" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 30 H360 M0 75 H360 M0 120 H360 M60 0 V155 M180 0 V155 M300 0 V155" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <!-- Frame & Upper Shock Mount Bracket -->
+              <path d="M 24 118 L 48 118 L 76 34 L 112 28" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle id="swingarmFramePivot" cx="48" cy="118" r="9.5" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <circle id="shockUpperMount" cx="76" cy="34" r="5.5" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+
+              <!-- Pivoting CNC Billet Swingarm -->
+              <g class="anim-swingarm">
+                <path d="M 38 106 L 88 94 L 222 103 L 222 126 L 88 132 L 38 129 Z" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.9" stroke-linejoin="round"/>
+                <!-- CNC Relief Pockets -->
+                <polygon points="104,104 142,106 142,120 104,122" fill="#090d14" stroke="#38bdf8" stroke-width="1.2"/>
+                <polygon points="150,107 186,108 186,119 150,120" fill="#090d14" stroke="#38bdf8" stroke-width="1.2"/>
+                <!-- Chain Adjuster Slot & Rear Axle -->
+                <rect x="196" y="110" width="16" height="6" rx="2.5" fill="#090d14" stroke="#10b981" stroke-width="1.2"/>
+                <circle cx="204" cy="113" r="3.4" fill="#10b981"/>
+                <!-- Swingarm Shock Clevis Anchor -->
+                <circle cx="94" cy="96" r="4.2" fill="#38bdf8"/>
+                <!-- Pivot Bearing Cap -->
+                <circle cx="48" cy="118" r="5" fill="#38bdf8"/>
+              </g>
+
+              <!-- Flexible Monoshock Damper, Reservoir, Coil Spring & Lower Clevis (Updated by JS Solver) -->
+              <g id="monoshockAssembly">
+                <circle cx="0" cy="0" r="4.2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+                <!-- Piggyback Reservoir -->
+                <rect x="8.5" y="7" width="5.5" height="17" rx="2.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+                <line x1="4.5" y1="12" x2="8.5" y2="12" stroke="#38bdf8" stroke-width="1.4"/>
+                <!-- Damper Piston Shaft & Body Tube -->
+                <line id="shockShaftLine" x1="0" y1="0" x2="0" y2="54" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round"/>
+                <rect id="shockBodyTube" x="-4.5" y="10" width="9" height="22" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                <!-- Helical Spring Coils -->
+                <g id="shockCoilGroup"></g>
+                <!-- Lower Clevis Eye -->
+                <circle id="shockLowerEye" cx="0" cy="54" r="4.2" fill="#38bdf8" stroke="#e2e8f0" stroke-width="1.3"/>
+              </g>
+
+              <text x="14" y="145" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">6061-T6 MILLED ARM + PROGRESSIVE MONOSHOCK</text>
+            </svg>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold text-white">Billet Monoshock Swingarm</h3>
+              <span class="font-mono text-[11px] text-emerald-400">6061-T6 / CAE</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              CNC pocket-milled monoshock swingarm paired with a continuously solved damper shaft, coil spring pitch, and clevis linkage that stays pinned between frame and swingarm mounts through full travel.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">Monoshock Linkage</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">Pocket Milling</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">Unsprung Mass</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANIMATION 2: CNC-Milled Triple Clamp & Steering Sweep -->
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div class="rounded-2xl bg-[#080b10] border border-white/[0.07] p-3 overflow-hidden relative">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1 px-1">
+              <span class="text-sky-400">KINEMATICS-02 // CNC TRIPLE CLAMP &amp; STEERING</span>
+              <span class="text-emerald-400">±18° LOCK SWEEP</span>
+            </div>
+            <svg viewBox="0 0 360 155" class="w-full h-36" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 30 H360 M0 75 H360 M0 120 H360 M60 0 V155 M180 0 V155 M300 0 V155" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <!-- Steering Lock Arc & Centerline -->
+              <path d="M 218 42 A 62 62 0 0 1 314 42" fill="none" stroke="rgba(56,189,248,0.22)" stroke-dasharray="3 3"/>
+              <line x1="266" y1="18" x2="266" y2="138" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+
+              <!-- Left: Side-Elevation CNC Triple Clamp & Fork Tube Geometry -->
+              <text x="12" y="18" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">UPPER / LOWER BILLET CLAMPS</text>
+              <rect x="64" y="34" width="16" height="96" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5" transform="rotate(-14 72 82)"/>
+              <rect x="52" y="42" width="38" height="12" rx="3" fill="#243042" stroke="#38bdf8" stroke-width="1.6" transform="rotate(-14 71 48)"/>
+              <rect x="58" y="96" width="42" height="14" rx="3" fill="#243042" stroke="#10b981" stroke-width="1.6" transform="rotate(-14 79 103)"/>
+              <text x="12" y="144" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="7.5">ISO H7 FORK BORES · 24.5° RAKE</text>
+
+              <!-- Right: Top-View Oscillating Billet Triple Clamp -->
+              <text x="214" y="18" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">STEERING AXIS SWEEP</text>
+              <g class="anim-steering">
+                <path d="M 222 76 Q 222 62 238 62 L 294 62 Q 310 62 310 76 Q 310 90 294 90 L 238 90 Q 222 90 222 76 Z" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.8"/>
+                <rect x="247" y="67" width="12" height="18" rx="3" fill="#090d14" stroke="#38bdf8" stroke-width="1"/>
+                <rect x="273" y="67" width="12" height="18" rx="3" fill="#090d14" stroke="#38bdf8" stroke-width="1"/>
+                <!-- Left & Right Fork Tubes -->
+                <circle cx="234" cy="76" r="9" fill="#0b111a" stroke="#10b981" stroke-width="2"/>
+                <line x1="222" y1="76" x2="225" y2="76" stroke="#f43f5e" stroke-width="2"/>
+                <circle cx="298" cy="76" r="9" fill="#0b111a" stroke="#10b981" stroke-width="2"/>
+                <line x1="307" y1="76" x2="310" y2="76" stroke="#f43f5e" stroke-width="2"/>
+                <!-- Steering Stem -->
+                <circle cx="266" cy="76" r="6" fill="#38bdf8"/>
+                <line x1="266" y1="76" x2="266" y2="38" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="2 2"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold text-white">CNC Triple Clamps &amp; Steering</h3>
+              <span class="font-mono text-[11px] text-sky-400">VMC / DFM</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Solid-block CNC-milled triple clamps converting cast layouts to precision billet hardware with pinch-bolt reliefs, stem press fits, and smooth steering lock rotation.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">CNC Triple Clamps</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">Steering Kinematics</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">ISO H7/h6 Fits</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANIMATION 3: Powertrain Motor Mount & Rotating Splined Sprocket Drive -->
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div class="rounded-2xl bg-[#080b10] border border-white/[0.07] p-3 overflow-hidden relative">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1 px-1">
+              <span class="text-sky-400">KINEMATICS-03 // MOTOR MOUNT &amp; SPLINED SPROCKET</span>
+              <span class="text-emerald-400">WIRE-EDM · ROTATING DRIVE</span>
+            </div>
+            <svg viewBox="0 0 360 155" class="w-full h-36" xmlns="http://www.w3.org/2000/svg">
+              <!-- Structural Motor Mount Bracket -->
+              <path d="M 38 38 L 122 38 L 136 62 L 136 112 L 116 130 L 44 130 L 32 108 Z" fill="#151c28" stroke="#64748b" stroke-width="1.8"/>
+              <circle cx="50" cy="50" r="4" fill="#090d14" stroke="#94a3b8" stroke-width="1.5"/>
+              <circle cx="112" cy="50" r="4" fill="#090d14" stroke="#94a3b8" stroke-width="1.5"/>
+              <circle cx="52" cy="118" r="4" fill="#090d14" stroke="#94a3b8" stroke-width="1.5"/>
+              <circle cx="110" cy="118" r="4" fill="#090d14" stroke="#94a3b8" stroke-width="1.5"/>
+
+              <!-- Continuous Animated Drive Chain Loop -->
+              <path d="M 84 68 L 185 42 A 44 44 0 0 1 185 130 L 84 104 A 18 18 0 0 1 84 68 Z"
+                    fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 4" class="anim-chain"/>
+
+              <!-- Rotating Front Splined Pinion -->
+              <g class="anim-pinion">
+                <circle cx="84" cy="86" r="18" fill="#1e293b" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="4 3"/>
+                <circle cx="84" cy="86" r="12" fill="#090d14" stroke="#38bdf8" stroke-width="1.5"/>
+                <circle cx="84" cy="86" r="7" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="2.5 2"/>
+                <line x1="84" y1="74" x2="84" y2="98" stroke="#38bdf8" stroke-width="1"/>
+              </g>
+
+              <!-- Rotating Driven Sprocket with Internal Spline Hub -->
+              <g class="anim-sprocket">
+                <circle cx="185" cy="86" r="44" fill="#1b2434" stroke="#cbd5e1" stroke-width="4.5" stroke-dasharray="5 3.6"/>
+                <circle cx="185" cy="86" r="38" fill="#131924" stroke="#38bdf8" stroke-width="1.2"/>
+                <circle cx="185" cy="60" r="8" fill="#080b10" stroke="#475569" stroke-width="1.2"/>
+                <circle cx="210" cy="78" r="8" fill="#080b10" stroke="#475569" stroke-width="1.2"/>
+                <circle cx="200" cy="107" r="8" fill="#080b10" stroke="#475569" stroke-width="1.2"/>
+                <circle cx="170" cy="107" r="8" fill="#080b10" stroke="#475569" stroke-width="1.2"/>
+                <circle cx="160" cy="78" r="8" fill="#080b10" stroke="#475569" stroke-width="1.2"/>
+                <circle cx="185" cy="86" r="14" fill="#090d14" stroke="#10b981" stroke-width="2.5" stroke-dasharray="3 2"/>
+                <circle cx="185" cy="86" r="6" fill="#38bdf8"/>
+              </g>
+
+              <!-- Callout Labels -->
+              <text x="244" y="46" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8.5">INVOLUTE SPLINE</text>
+              <text x="244" y="58" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">EN24 / WIRE-EDM</text>
+              <line x1="199" y1="82" x2="241" y2="48" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2 2"/>
+
+              <text x="244" y="106" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="8.5">MOTOR MOUNT + DRIVE</text>
+              <text x="244" y="118" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">CHAIN LINE ±0.15mm</text>
+              <line x1="227" y1="98" x2="241" y2="106" stroke="#10b981" stroke-width="1" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold text-white">Motor Mounts, Sprockets &amp; Splines</h3>
+              <span class="font-mono text-[11px] text-sky-400">WIRE-EDM / CNC</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              High-torque EV motor mounting brackets, rotating sprocket drives, and internal/external splines engineered for wire-EDM, hobbing, and precision CNC machining.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">Motor Mounts</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">Rotating Sprockets</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">Internal/External Splines</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANIMATION 4: Shop-Floor FDM 3D Printing, Welding Jig & Fabrication -->
+        <div class="bento-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div class="rounded-2xl bg-[#080b10] border border-white/[0.07] p-3 overflow-hidden relative">
+            <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1 px-1">
+              <span class="text-sky-400">KINEMATICS-04 // FDM 3D PRINT, WELD JIG &amp; FABRICATION</span>
+              <span class="text-emerald-400">SHOP-FLOOR READY</span>
+            </div>
+            <svg viewBox="0 0 360 155" class="w-full h-36" xmlns="http://www.w3.org/2000/svg">
+              <line x1="176" y1="10" x2="176" y2="145" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3"/>
+
+              <!-- Left: Welding Jig & Finished Hardware -->
+              <text x="8" y="16" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">WELD JIG &amp; FINISHED PARTS</text>
+              <rect x="12" y="116" width="150" height="10" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="26" y="64" width="12" height="52" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+              <rect x="92" y="76" width="12" height="40" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
+              <line x1="18" y1="74" x2="114" y2="84" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+              <g class="anim-spark">
+                <circle cx="96" cy="74" r="7" fill="rgba(56,189,248,0.35)"/>
+                <circle cx="96" cy="74" r="3" fill="#ffffff"/>
+              </g>
+              <rect x="120" y="96" width="38" height="20" rx="4" fill="#243042" stroke="#10b981" stroke-width="1.4"/>
+              <circle cx="131" cy="106" r="4" fill="#080b10" stroke="#10b981" stroke-width="1.2"/>
+              <circle cx="147" cy="106" r="4" fill="#080b10" stroke="#10b981" stroke-width="1.2"/>
+              <text x="12" y="142" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="7.5">3-2-1 FIXTURE + MACHINED PART</text>
+
+              <!-- Right: Active FDM 3D Printer & Printed Bracket -->
+              <text x="186" y="16" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">FDM 3D PRINT &amp; PROTOTYPES</text>
+              <path d="M 192 128 L 192 32 L 302 32 L 302 128" fill="none" stroke="#475569" stroke-width="2.5"/>
+              <rect x="200" y="124" width="94" height="5" rx="1" fill="#38bdf8"/>
+              <line x1="192" y1="54" x2="302" y2="54" stroke="#64748b" stroke-width="2"/>
+              <g class="anim-nozzle">
+                <rect x="234" y="44" width="22" height="18" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                <polygon points="241,62 249,62 245,70" fill="#facc15"/>
+              </g>
+              <g class="anim-print-part">
+                <rect x="223" y="94" width="44" height="30" rx="3" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.5"/>
+                <line x1="223" y1="102" x2="267" y2="102" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="3 2"/>
+                <line x1="223" y1="110" x2="267" y2="110" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="3 2"/>
+                <line x1="223" y1="118" x2="267" y2="118" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="3 2"/>
+              </g>
+              <polygon points="314,128 314,98 332,88 350,98 350,128" fill="#1e293b" stroke="#10b981" stroke-width="1.4"/>
+              <circle cx="332" cy="110" r="5" fill="#080b10" stroke="#10b981" stroke-width="1.2"/>
+              <text x="192" y="142" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="7.5">PLA/ABS/PETG/TPU FITMENT</text>
+            </svg>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl font-bold text-white">FDM 3D Printing, Jigs &amp; Fabrication</h3>
+              <span class="font-mono text-[11px] text-emerald-400">SHOP-TO-TRACK</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Functional FDM 3D printed fitment parts, 3-2-1 welding and tube-verification jigs, shop-floor fabrication/reworks, and real-world vehicle test riding.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">FDM 3D Printing</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">Welding &amp; Tube Jigs</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-slate-200">Test Riding</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="modal-details">
-        <p><strong>Engineering Challenge:</strong> <span id="modalChallenge"></span></p>
-        <p><strong>Design &amp; Manufacturing Approach:</strong> <span id="modalApproach"></span></p>
-        <p><strong>Key Outcome:</strong> <span id="modalOutcome"></span></p>
+    </section>
+
+    <!-- 3. INTERACTIVE 5-GATE CONCEPT-TO-ROAD ENGINEERING PIPELINE -->
+    <section id="pipeline" class="scroll-mt-28 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">02 // Engineering Execution Flow</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">5-Gate Concept-to-Road Pipeline</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Select any gate from Concept &amp; Architecture to Validation &amp; Production Release to inspect engineering inputs and deliverables.
+        </p>
+      </div>
+
+      <div class="bento-card rounded-3xl p-6 sm:p-8 space-y-8">
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3" id="gateTabs">
+          <button type="button" class="gate-tab active text-left p-4 rounded-2xl border border-sky-400/50 bg-sky-400/10 transition" data-gate="0">
+            <div class="font-mono text-[11px] text-sky-400 font-semibold">GATE 1</div>
+            <div class="font-display font-bold text-white text-sm mt-1">Concept &amp; Architecture</div>
+          </button>
+          <button type="button" class="gate-tab text-left p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] transition" data-gate="1">
+            <div class="font-mono text-[11px] text-slate-400 font-semibold">GATE 2</div>
+            <div class="font-display font-bold text-white text-sm mt-1">CAD &amp; DFMA</div>
+          </button>
+          <button type="button" class="gate-tab text-left p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] transition" data-gate="2">
+            <div class="font-mono text-[11px] text-slate-400 font-semibold">GATE 3</div>
+            <div class="font-display font-bold text-white text-sm mt-1">CAE/FEA &amp; Tolerance Stack-Up</div>
+          </button>
+          <button type="button" class="gate-tab text-left p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] transition" data-gate="3">
+            <div class="font-mono text-[11px] text-slate-400 font-semibold">GATE 4</div>
+            <div class="font-display font-bold text-white text-sm mt-1">Jigs, Tooling &amp; Prototyping</div>
+          </button>
+          <button type="button" class="gate-tab text-left p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.05] transition" data-gate="4">
+            <div class="font-mono text-[11px] text-slate-400 font-semibold">GATE 5</div>
+            <div class="font-display font-bold text-white text-sm mt-1">Validation &amp; Production Release</div>
+          </button>
+        </div>
+
+        <div id="gateDetailPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2 border-t border-white/10"></div>
+      </div>
+    </section>
+
+    <!-- 4. FILTERABLE 8-PROJECT MECHANICAL ENGINEERING SHOWCASE -->
+    <section id="projects" class="scroll-mt-28 space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-400">03 // Hardware &amp; CAD Archive</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">8 Mechanical Engineering Builds</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Drag the <span class="text-sky-300 font-medium">3D CAD ↔ REAL HARDWARE</span> slider on any card to compare digital and physical hardware, or click a card for the full case study.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="filterBar">
+          <button type="button" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium bg-white text-slate-950 transition" data-filter="all">
+            All Builds (8)
+          </button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition" data-filter="chassis">
+            Chassis &amp; Frames
+          </button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition" data-filter="swingarm">
+            Swingarms &amp; Powertrain
+          </button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition" data-filter="tooling">
+            Jigs &amp; Tooling
+          </button>
+          <button type="button" class="filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition" data-filter="prototyping">
+            Fabrication &amp; Testing
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projectGrid"></div>
+    </section>
+
+    <!-- 5. CONTACT SECTION -->
+    <section id="contact" class="scroll-mt-28">
+      <div class="bento-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+            <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">04 // Get In Touch</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+              Building an EV platform or precision mechanical assembly?
+            </h2>
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+              Open to Mechanical Design Engineer, EV Chassis, CAE/FEA, and Prototyping roles as well as select engineering projects. Reach out directly by email, phone, or LinkedIn.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase text-sky-400">Email</div>
+                <a href="mailto:harshakv001@gmail.com" class="text-sm font-medium text-white hover:text-sky-300 transition">harshakv001@gmail.com</a>
+              </div>
+              <button type="button" onclick="copyText('harshakv001@gmail.com', 'Email')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition">
+                Copy
+              </button>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase text-emerald-400">Phone</div>
+                <a href="tel:+916360707065" class="text-sm font-medium text-white hover:text-emerald-300 transition">+91 6360707065</a>
+              </div>
+              <button type="button" onclick="copyText('+91 6360707065', 'Phone')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition">
+                Copy
+              </button>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono text-[10px] uppercase text-indigo-400">LinkedIn</div>
+                <a href="https://www.linkedin.com/in/harsha-k-v-a74135155/" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-white hover:text-indigo-300 transition">
+                  linkedin.com/in/harsha-k-v-a74135155 ↗
+                </a>
+              </div>
+              <button type="button" onclick="copyText('https://www.linkedin.com/in/harsha-k-v-a74135155/', 'LinkedIn')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-mono">
+        <span>© 2026 Harsha K V · Bengaluru, Karnataka, India</span>
+        <span>harshakv001@gmail.com · +91 6360707065</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md p-4 sm:p-6 overflow-y-auto items-center justify-center" role="dialog" aria-modal="true">
+    <div class="bento-card max-w-4xl w-full rounded-3xl p-6 sm:p-8 relative my-auto border-sky-400/40">
+      <button type="button" id="closeModalBtn" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg transition">
+        &times;
+      </button>
+
+      <div class="space-y-5">
+        <div>
+          <span id="modalCat" class="font-mono text-xs uppercase tracking-wider text-sky-400">Category</span>
+          <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1 pr-10">Project Title</h3>
+        </div>
+
+        <!-- Interactive Slider Inside Modal -->
+        <div class="rounded-2xl overflow-hidden border border-white/10">
+          <div class="compare-container modal-compare" id="modalCompare">
+            <div class="compare-layer" id="modalRealLayer"></div>
+            <div class="compare-layer compare-top" id="modalCadLayer"></div>
+            <div class="compare-divider" id="modalDivider"></div>
+            <div class="compare-handle" id="modalHandle">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" transform="rotate(90 12 12)" />
+              </svg>
+            </div>
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-slate-950/85 border border-sky-400/30 font-mono text-[11px] text-sky-300">
+              3D CAD
+            </span>
+            <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-md bg-slate-950/85 border border-emerald-400/30 font-mono text-[11px] text-emerald-300">
+              REAL HARDWARE
+            </span>
+          </div>
+          <div class="bg-slate-950/90 px-4 py-2 text-[11px] font-mono text-slate-400 flex flex-wrap justify-between gap-2">
+            <span>← Drag slider left or right to compare 3D CAD vs. Real Hardware</span>
+            <span id="modalImgHint">./images/01-chassis-cad.jpg ↔ ./images/01-chassis-real.jpg</span>
+          </div>
+        </div>
+
+        <!-- Engineering Breakdown -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4">
+            <div class="font-mono text-[11px] uppercase text-sky-400 mb-1.5">01. Engineering Challenge</div>
+            <p id="modalChallenge" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4">
+            <div class="font-mono text-[11px] uppercase text-indigo-400 mb-1.5">02. Design &amp; Manufacturing</div>
+            <p id="modalApproach" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4">
+            <div class="font-mono text-[11px] uppercase text-emerald-400 mb-1.5">03. Validation &amp; Outcome</div>
+            <p id="modalOutcome" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <script>
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 border border-sky-400/40 text-xs font-mono text-white shadow-2xl opacity-0 translate-y-2 pointer-events-none transition-all duration-200"></div>
 
-    filterBtns.forEach(btn => {
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 3200);
+    }
+
+    function copyText(value, label) {
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = value;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("Copied " + label + ": " + value);
+      } catch (err) {
+        showToast(label + ": " + value);
+      }
+    }
+
+    // Profile Photo Upload & Reset Handlers
+    document.getElementById('photoUploadInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = document.getElementById('profileImage');
+        const fallback = document.getElementById('profileFallback');
+        img.src = evt.target.result;
+        img.style.display = 'block';
+        fallback.style.display = 'none';
+        showToast("Previewing photo. Upload file as ./images/profile.jpg in your repo.");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetProfilePhoto() {
+      const img = document.getElementById('profileImage');
+      const fallback = document.getElementById('profileFallback');
+      document.getElementById('photoUploadInput').value = '';
+      fallback.style.display = 'none';
+      img.style.display = 'block';
+      img.src = './images/profile.jpg?t=' + Date.now();
+      showToast("Switched back to ./images/profile.jpg");
+    }
+
+    // Graceful SVG Fallbacks for 3D CAD vs Real Hardware Slots
+    const visuals = {
+      chassisCad: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="50%" stop-color="#facc15"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><rect width="400" height="230" fill="#080c13"/><path d="M0 40 H400 M0 115 H400 M0 190 H400 M100 0 V230 M200 0 V230 M300 0 V230" stroke="rgba(56,189,248,0.05)"/><line x1="105" y1="42" x2="86" y2="104" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round"/><path d="M 101 55 L 205 70 L 302 56 L 260 120 L 205 70 L 160 138 L 96 86" fill="none" stroke="url(#g1)" stroke-width="3.5" stroke-linejoin="round"/><path d="M 88 98 L 118 176 L 226 176 L 260 120" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round"/><line x1="160" y1="138" x2="226" y2="176" stroke="#38bdf8" stroke-width="2.5"/><text x="16" y="216" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">3D CAD // CHASSIS &amp; TUBULAR FRAMES</text></svg>`,
+      chassisReal: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#0d1117"/><line x1="105" y1="42" x2="86" y2="104" stroke="#e2e8f0" stroke-width="7.5" stroke-linecap="round"/><path d="M 101 55 L 205 70 L 302 56 L 260 120 L 205 70 L 160 138 L 96 86" fill="none" stroke="#94a3b8" stroke-width="4.2" stroke-linejoin="round"/><path d="M 88 98 L 118 176 L 226 176 L 260 120" fill="none" stroke="#cbd5e1" stroke-width="4.2" stroke-linejoin="round"/><circle cx="205" cy="70" r="5" fill="#0d1117" stroke="#10b981" stroke-width="2"/><circle cx="260" cy="120" r="5" fill="#0d1117" stroke="#10b981" stroke-width="2"/><text x="16" y="216" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="10">REAL HARDWARE // FABRICATED CHASSIS</text></svg>`,
+
+      evCad: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#080c13"/><polygon points="122,82 252,82 270,166 108,166" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2.5"/><line x1="154" y1="82" x2="146" y2="166" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="190" y1="82" x2="190" y2="166" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="224" y1="82" x2="230" y2="166" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/><polyline points="80,46 122,82 108,166" fill="none" stroke="#7dd3fc" stroke-width="3.5"/><polyline points="252,82 322,60 278,130 262,138" fill="none" stroke="#7dd3fc" stroke-width="3.5"/><text x="16" y="216" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">3D CAD // EV STRUCTURAL BATTERY CHASSIS</text></svg>`,
+      evReal: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#0d1117"/><polygon points="122,82 252,82 270,166 108,166" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5"/><circle cx="122" cy="82" r="4.5" fill="#10b981"/><circle cx="252" cy="82" r="4.5" fill="#10b981"/><circle cx="270" cy="166" r="4.5" fill="#10b981"/><circle cx="108" cy="166" r="4.5" fill="#10b981"/><polyline points="80,46 122,82" fill="none" stroke="#e2e8f0" stroke-width="4.5"/><polyline points="252,82 322,60 278,130 262,138" fill="none" stroke="#e2e8f0" stroke-width="4"/><text x="16" y="216" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="10">REAL HARDWARE // EV BATTERY CHASSIS</text></svg>`,
+
+      swingarmCad: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#080c13"/><path d="M 65 66 L 142 66 L 178 82 L 336 74 L 336 96 L 178 104 L 178 134 L 336 142 L 336 164 L 178 156 L 142 172 L 65 172 Z" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="2.2"/><rect x="196" y="83" width="84" height="10" rx="3" fill="none" stroke="#7dd3fc" stroke-width="1.3"/><rect x="196" y="145" width="84" height="10" rx="3" fill="none" stroke="#7dd3fc" stroke-width="1.3"/><rect x="138" y="103" width="30" height="32" fill="none" stroke="#facc15" stroke-width="1.8"/><text x="16" y="216" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">3D CAD // SWINGARM ASSEMBLY</text></svg>`,
+      swingarmReal: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#0d1117"/><path d="M 65 66 L 142 66 L 178 82 L 336 74 L 336 96 L 178 104 L 178 134 L 336 142 L 336 164 L 178 156 L 142 172 L 65 172 Z" fill="#1e293b" stroke="#e2e8f0" stroke-width="2.2"/><rect x="196" y="83" width="84" height="10" rx="3" fill="#0d1117" stroke="#94a3b8" stroke-width="1.2"/><rect x="196" y="145" width="84" height="10" rx="3" fill="#0d1117" stroke="#94a3b8" stroke-width="1.2"/><circle cx="320" cy="85" r="6" fill="#0d1117" stroke="#10b981" stroke-width="2"/><circle cx="320" cy="153" r="6" fill="#0d1117" stroke="#10b981" stroke-width="2"/><text x="16" y="216" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="10">REAL HARDWARE // FABRICATED SWINGARM</text></svg>`,
+
+      clampCad: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#080c13"/><path d="M 80 112 Q 80 62 128 62 L 272 62 Q 320 62 320 112 Q 320 162 272 162 L 128 162 Q 80 162 80 112 Z" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="2.2"/><circle cx="130" cy="112" r="30" fill="#080c13" stroke="#38bdf8" stroke-width="2.2"/><line x1="80" y1="112" x2="100" y2="112" stroke="#f43f5e" stroke-width="2.8"/><circle cx="270" cy="112" r="30" fill="#080c13" stroke="#38bdf8" stroke-width="2.2"/><line x1="300" y1="112" x2="320" y2="112" stroke="#f43f5e" stroke-width="2.8"/><circle cx="200" cy="96" r="17" fill="#080c13" stroke="#7dd3fc" stroke-width="2"/><rect x="166" y="124" width="24" height="24" rx="4" fill="none" stroke="#facc15" stroke-width="1.3"/><rect x="210" y="124" width="24" height="24" rx="4" fill="none" stroke="#facc15" stroke-width="1.3"/><text x="16" y="216" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">3D CAD // CNC TRIPLE CLAMPS</text></svg>`,
+      clampReal: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#0d1117"/><path d="M 80 112 Q 80 62 128 62 L 272 62 Q 320 62 320 112 Q 320 162 272 162 L 128 162 Q 80 162 80 112 Z" fill="#243042" stroke="#e2e8f0" stroke-width="2.2"/><circle cx="130" cy="112" r="30" fill="#0d1117" stroke="#10b981" stroke-width="2.2"/><circle cx="270" cy="112" r="30" fill="#0d1117" stroke="#10b981" stroke-width="2.2"/><circle cx="200" cy="96" r="17" fill="#0d1117" stroke="#cbd5e1" stroke-width="2"/><text x="16" y="216" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="10">REAL HARDWARE // CNC BILLET CLAMPS</text></svg>`,
+
+      powertrainCad: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#080c13"/><circle cx="200" cy="110" r="66" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-dasharray="7 4"/><circle cx="200" cy="110" r="55" fill="rgba(56,189,248,0.07)" stroke="#7dd3fc" stroke-width="1.5"/><circle cx="200" cy="110" r="23" fill="#080c13" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="3 2"/><circle cx="200" cy="70" r="9" fill="none" stroke="#38bdf8" stroke-width="1.6"/><circle cx="235" cy="130" r="9" fill="none" stroke="#38bdf8" stroke-width="1.6"/><circle cx="165" cy="130" r="9" fill="none" stroke="#38bdf8" stroke-width="1.6"/><text x="16" y="216" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">3D CAD // MOTOR MOUNTS, SPROCKETS &amp; SPLINES</text></svg>`,
+      powertrainReal: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#0d1117"/><circle cx="200" cy="110" r="64" fill="#1e293b" stroke="#cbd5e1" stroke-width="3.8" stroke-dasharray="7 4"/><circle cx="200" cy="110" r="23" fill="#0d1117" stroke="#10b981" stroke-width="2.8" stroke-dasharray="3 2"/><circle cx="200" cy="70" r="9" fill="#0d1117" stroke="#94a3b8" stroke-width="1.8"/><circle cx="235" cy="130" r="9" fill="#0d1117" stroke="#94a3b8" stroke-width="1.8"/><circle cx="165" cy="130" r="9" fill="#0d1117" stroke="#94a3b8" stroke-width="1.8"/><text x="16" y="216" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="10">REAL HARDWARE // MACHINED POWERTRAIN PARTS</text></svg>`,
+
+      weldjigCad: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#080c13"/><rect x="45" y="160" width="310" height="16" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="2"/><rect x="85" y="54" width="22" height="106" fill="none" stroke="#7dd3fc" stroke-width="2"/><rect x="285" y="78" width="22" height="82" fill="none" stroke="#7dd3fc" stroke-width="2"/><line x1="65" y1="70" x2="128" y2="70" stroke="#facc15" stroke-width="2.5"/><line x1="265" y1="98" x2="328" y2="98" stroke="#facc15" stroke-width="2.5"/><text x="16" y="216" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">3D CAD // WELDING JIG FIXTURE</text></svg>`,
+      weldjigReal: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#0d1117"/><rect x="45" y="160" width="310" height="16" fill="#243042" stroke="#cbd5e1" stroke-width="2"/><rect x="85" y="54" width="22" height="106" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><rect x="285" y="78" width="22" height="82" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="65" y1="70" x2="128" y2="70" stroke="#10b981" stroke-width="3"/><line x1="265" y1="98" x2="328" y2="98" stroke="#10b981" stroke-width="3"/><text x="16" y="216" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="10">REAL HARDWARE // SHOP-FLOOR WELDING JIG</text></svg>`,
+
+      verifyCad: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#080c13"/><path d="M 55 154 L 138 154 Q 165 154 178 128 L 218 68 Q 232 48 260 48 L 335 48" fill="none" stroke="#38bdf8" stroke-width="6"/><rect x="85" y="160" width="32" height="22" fill="none" stroke="#facc15" stroke-width="1.8"/><rect x="275" y="54" width="32" height="22" fill="none" stroke="#facc15" stroke-width="1.8"/><line x1="340" y1="32" x2="340" y2="68" stroke="#f43f5e" stroke-width="2.5"/><text x="16" y="216" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">3D CAD // TUBE-BENDING VERIFICATION JIG</text></svg>`,
+      verifyReal: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#0d1117"/><path d="M 55 154 L 138 154 Q 165 154 178 128 L 218 68 Q 232 48 260 48 L 335 48" fill="none" stroke="#cbd5e1" stroke-width="6.5"/><rect x="85" y="160" width="32" height="22" fill="#1e293b" stroke="#10b981" stroke-width="2"/><rect x="275" y="54" width="32" height="22" fill="#1e293b" stroke="#10b981" stroke-width="2"/><line x1="340" y1="32" x2="340" y2="68" stroke="#10b981" stroke-width="2.5"/><text x="16" y="216" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="10">REAL HARDWARE // TUBE INSPECTION GAUGE</text></svg>`,
+
+      protoCad: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#080c13"/><polygon points="145,42 225,82 225,146 145,178 65,146 65,82" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" stroke-width="2"/><polyline points="65,82 145,118 225,82" fill="none" stroke="#7dd3fc" stroke-width="1.6"/><line x1="145" y1="118" x2="145" y2="178" stroke="#7dd3fc" stroke-width="1.6"/><rect x="255" y="68" width="90" height="84" rx="8" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.8"/><circle cx="300" cy="110" r="20" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4 3"/><text x="16" y="216" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">3D CAD // FDM PRINT &amp; PROTOTYPE CAD</text></svg>`,
+      protoReal: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" fill="#0d1117"/><polygon points="145,42 225,82 225,146 145,178 65,146 65,82" fill="#1e293b" stroke="#10b981" stroke-width="2.2"/><polyline points="65,82 145,118 225,82" fill="none" stroke="#cbd5e1" stroke-width="1.6"/><line x1="145" y1="118" x2="145" y2="178" stroke="#cbd5e1" stroke-width="1.6"/><rect x="255" y="68" width="90" height="84" rx="8" fill="#243042" stroke="#e2e8f0" stroke-width="1.8"/><circle cx="300" cy="110" r="20" fill="#0d1117" stroke="#10b981" stroke-width="2"/><text x="16" y="216" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="10">REAL HARDWARE // FDM PRINTS, WELDING &amp; TEST RIDE</text></svg>`
+    };
+
+    const projects = [
+      {
+        category: 'chassis',
+        catLabel: '01 // Chassis & Frames',
+        title: 'Chassis & Frames',
+        summary: 'Tubular mainframe structures, mitered fish-mouth joints, LRA tube-bending layouts, and structural/modal FEA across double-cradle and trellis configurations.',
+        tags: ['Chassis & Frames', 'Tubular Frame', 'ANSYS FEA'],
+        cadImg: './images/01-chassis-cad.jpg',
+        realImg: './images/01-chassis-real.jpg',
+        cadSvg: visuals.chassisCad,
+        realSvg: visuals.chassisReal,
+        challenge: 'Design stiff, lightweight tubular vehicle frames across multiple layouts while balancing steering-head rigidity, packaging clearances, and bend manufacturability.',
+        approach: 'Built parametric 3D tubular assemblies with fish-mouth miter joints and gussets, paired with LRA bend data and static/modal FEA in ANSYS.',
+        outcome: 'Achieved target frame stiffness and clean tube fit-up during prototype assembly.'
+      },
+      {
+        category: 'chassis',
+        catLabel: '02 // Chassis & Frames',
+        title: 'EV Structural Battery Chassis',
+        summary: 'Stressed-battery EV chassis integrating the battery pack into primary structural load paths with enclosure protection and modal/structural validation.',
+        tags: ['EV Battery Chassis', 'ANSA / HyperMesh', 'Structural FEA'],
+        cadImg: './images/02-ev-chassis-cad.jpg',
+        realImg: './images/02-ev-chassis-real.jpg',
+        cadSvg: visuals.evCad,
+        realSvg: visuals.evReal,
+        challenge: 'Integrate an EV battery enclosure into the main load-bearing chassis without excess weight while meeting impact, vibration, and packaging requirements.',
+        approach: 'Engineered stressed mounting nodes, reinforced frame cross-members, and enclosure interfaces validated via structural and modal FEA.',
+        outcome: 'Improved stiffness-to-weight efficiency and streamlined battery pack integration.'
+      },
+      {
+        category: 'swingarm',
+        catLabel: '03 // Swingarms & Powertrain',
+        title: 'Swingarms',
+        summary: 'Monoshock, welded tubular, and CNC pocket-milled aluminum swingarms engineered for pivot alignment, chain tensioning, and unsprung mass reduction.',
+        tags: ['Swingarms', '6061-T6 Billet', 'Monoshock'],
+        cadImg: './images/03-swingarm-cad.jpg',
+        realImg: './images/03-swingarm-real.jpg',
+        cadSvg: visuals.swingarmCad,
+        realSvg: visuals.swingarmReal,
+        challenge: 'Deliver rear suspension swingarms with high lateral/torsional stiffness, accurate bearing bores, and reduced unsprung weight.',
+        approach: 'Designed monoshock clevis mounts, pivot bearing housings, chain adjusters, and CNC milled pockets with tight coaxiality tolerances.',
+        outcome: 'Achieved crisp rear suspension tracking and reliable fitment across prototype builds.'
+      },
+      {
+        category: 'swingarm',
+        catLabel: '04 // Swingarms & Powertrain',
+        title: 'CNC Triple Clamps',
+        summary: 'Solid-block CNC-milled upper and lower triple clamps with precision fork bores, stem interfaces, and pinch-bolt reliefs.',
+        tags: ['CNC Triple Clamps', 'ISO H7/h6', 'VMC Milling'],
+        cadImg: './images/04-tripleclamp-cad.jpg',
+        realImg: './images/04-tripleclamp-real.jpg',
+        cadSvg: visuals.clampCad,
+        realSvg: visuals.clampReal,
+        challenge: 'Produce high-accuracy upper and lower triple clamps with consistent fork tube alignment, clamping force, and clean VMC machining access.',
+        approach: 'Modeled billet clamp geometries with ISO H7/h6 bore tolerances, relief slots, and steering-stem fits optimized for CNC milling.',
+        outcome: 'Eliminated casting porosity risks and delivered repeatable front-end clamping alignment.'
+      },
+      {
+        category: 'swingarm',
+        catLabel: '05 // Swingarms & Powertrain',
+        title: 'Powertrain: Motor Mounts, Sprockets & Splines',
+        summary: 'High-torque motor mounts, custom sprockets, and internal/external splines designed for wire-EDM, turning, and CNC machining.',
+        tags: ['Motor Mounts', 'Sprockets', 'Splines'],
+        cadImg: './images/05-powertrain-cad.jpg',
+        realImg: './images/05-powertrain-real.jpg',
+        cadSvg: visuals.powertrainCad,
+        realSvg: visuals.powertrainReal,
+        challenge: 'Transfer high peak torque reliably with accurate chain-line alignment, rigid motor mounting, and wear-resistant spline engagement.',
+        approach: 'Engineered motor mount brackets, sprockets, and internal/external splines with wire-EDM and CNC machining tolerances.',
+        outcome: 'Ensured positive torque transfer, alignment accuracy, and durable drivetrain operation.'
+      },
+      {
+        category: 'tooling',
+        catLabel: '06 // Jigs & Tooling',
+        title: 'Welding Jigs',
+        summary: '3-2-1 datum welding fixtures with locators, clamps, and torch clearances for repeatable chassis, swingarm, and sub-frame welding.',
+        tags: ['Welding Jigs', '3-2-1 Datums', 'TIG / MIG'],
+        cadImg: './images/06-weldjig-cad.jpg',
+        realImg: './images/06-weldjig-real.jpg',
+        cadSvg: visuals.weldjigCad,
+        realSvg: visuals.weldjigReal,
+        challenge: 'Control thermal distortion and hold critical pivot, steering-head, and mounting datums accurately during welding.',
+        approach: 'Designed modular fixtures using 3-2-1 datum locators, toggle clamps, and clear weld access for repeatable sub-assemblies.',
+        outcome: 'Reduced weld distortion and sped up repeatable frame and swingarm fabrication.'
+      },
+      {
+        category: 'tooling',
+        catLabel: '07 // Jigs & Tooling',
+        title: 'Tube-Bending & Verification Jigs',
+        summary: 'Shop-floor inspection and verification gauges built from LRA tube-bending coordinates to check bent tubes before assembly.',
+        tags: ['Tube-Bending Jigs', 'Verification Jigs', 'LRA Data'],
+        cadImg: './images/07-verifyjig-cad.jpg',
+        realImg: './images/07-verifyjig-real.jpg',
+        cadSvg: visuals.verifyCad,
+        realSvg: visuals.verifyReal,
+        challenge: 'Verify multi-bend tube angles, lengths, and spring-back quickly on the shop floor before committing parts to welding.',
+        approach: 'Built verification fixtures from LRA bend tables with contoured cradles and datum checks to catch deviations early.',
+        outcome: 'Prevented out-of-spec tubes from entering welding jigs and cut inspection time.'
+      },
+      {
+        category: 'prototyping',
+        catLabel: '08 // Fabrication & Testing',
+        title: 'Shop Fabrication, FDM Printing & Testing',
+        summary: 'Hands-on shop fabrication, multi-material FDM 3D printing, hardware reworks, and real-world vehicle test riding.',
+        tags: ['FDM 3D Printing', 'Shop Fabrication', 'Test Riding'],
+        cadImg: './images/08-proto-cad.jpg',
+        realImg: './images/08-proto-real.jpg',
+        cadSvg: visuals.protoCad,
+        realSvg: visuals.protoReal,
+        challenge: 'Rapidly iterate physical prototypes, verify fitment and clearances, execute shop reworks, and validate real-world ride behavior.',
+        approach: 'Combined FDM 3D printing, CNC/welding shop-floor fabrication and reworks, assembly checks, and hands-on test riding.',
+        outcome: 'Validated ergonomics, clearances, and dynamic handling directly from shop to road.'
+      }
+    ];
+
+    const pipelineGates = [
+      {
+        code: 'GATE 1 // CONCEPT & ARCHITECTURE',
+        title: 'Concept & Architecture',
+        desc: 'Define vehicle packaging, structural load paths, suspension hardpoints, and drivetrain layout before detailed part modeling.',
+        inputs: [
+          'Wheelbase, steering geometry, center of gravity & packaging envelope',
+          'EV battery enclosure integration & structural load-path concept',
+          'Swingarm pivot geometry & rear suspension travel targets',
+          'Rider ergonomics & subsystem layout trade-offs'
+        ],
+        deliverables: [
+          'Master Packaging & Hardpoint Layout',
+          'Target Weight & Subsystem Architecture',
+          'Initial Concept BOM'
+        ]
+      },
+      {
+        code: 'GATE 2 // CAD & DFMA',
+        title: 'CAD & DFMA',
+        desc: 'Build parametric 3D CAD models and manufacturing drawings tailored to CNC milling, tube bending, wire-EDM, and welding.',
+        inputs: [
+          'Parametric SolidWorks / CATIA assemblies & fish-mouth tube joints',
+          'Casting-to-CNC billet conversions for triple clamps & swingarms',
+          'Motor mounts, sprockets & internal/external spline geometry',
+          'ASME Y14.5 GD&T callouts & LRA tube-bending data'
+        ],
+        deliverables: [
+          'Released 3D CAD Models',
+          '2D Manufacturing & GD&T Drawings',
+          'LRA Bend Tables & DFMA Checklist'
+        ]
+      },
+      {
+        code: 'GATE 3 // CAE/FEA & TOLERANCE STACK-UP',
+        title: 'CAE/FEA & Tolerance Stack-Up',
+        desc: 'Validate structural stiffness, stress, modal behavior, and assembly fit tolerances prior to cutting metal.',
+        inputs: [
+          'Meshing & structural/modal FEA in ANSA, HyperMesh & ANSYS',
+          'Bump, braking, cornering & torsional stiffness load cases',
+          'Worst-case & RSS tolerance stack-up on bores, shafts & fixtures',
+          'Weight and stress-concentration optimization loops'
+        ],
+        deliverables: [
+          'Structural & Modal FEA Sign-Off',
+          'Tolerance Stack-Up Analysis',
+          'Mass & Stiffness Optimization Summary'
+        ]
+      },
+      {
+        code: 'GATE 4 // JIGS, TOOLING & PROTOTYPING',
+        title: 'Jigs, Tooling & Prototyping',
+        desc: 'Fabricate 3-2-1 welding jigs, tube verification fixtures, CNC/wire-EDM parts, and FDM 3D printed prototypes.',
+        inputs: [
+          '3-2-1 datum welding fixtures & tube-bending verification jigs',
+          'VMC milling, turning, wire-EDM & laser-cut hardware builds',
+          'Functional FDM 3D printed parts for fitment & packaging checks',
+          'Shop-floor welding & assembly reworks'
+        ],
+        deliverables: [
+          'Welding & Tube Verification Jigs',
+          'Machined & Fabricated Prototypes',
+          'FDM Fitment & Assembly Builds'
+        ]
+      },
+      {
+        code: 'GATE 5 // VALIDATION & PRODUCTION RELEASE',
+        title: 'Validation & Production Release',
+        desc: 'Verify assembled hardware on the road through test riding, inspect fit and finish, and lock production revisions.',
+        inputs: [
+          'Full prototype assembly, alignment & fastener torque checks',
+          'Hands-on vehicle test riding for handling, flex & ride feedback',
+          'Post-test inspections & targeted design/fixture updates',
+          'Revision control & production release documentation'
+        ],
+        deliverables: [
+          'Test Ride & Fitment Validation Report',
+          'Final Revision CAD & Drawings',
+          'Production Release Sign-Off'
+        ]
+      }
+    ];
+
+    function renderGateDetail(index) {
+      const g = pipelineGates[index];
+      const panel = document.getElementById('gateDetailPanel');
+      panel.innerHTML = `
+        <div class="lg:col-span-5 space-y-3">
+          <span class="font-mono text-xs text-sky-400">${g.code}</span>
+          <h3 class="font-display text-2xl font-bold text-white">${g.title}</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">${g.desc}</p>
+        </div>
+        <div class="lg:col-span-4 rounded-2xl bg-white/[0.03] border border-white/[0.07] p-5 space-y-2.5">
+          <div class="font-mono text-[11px] uppercase text-indigo-400">Key Engineering Activities</div>
+          <ul class="space-y-2 text-xs text-slate-300">
+            ${g.inputs.map(item => `<li class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">▹</span><span>${item}</span></li>`).join('')}
+          </ul>
+        </div>
+        <div class="lg:col-span-3 rounded-2xl bg-emerald-500/[0.05] border border-emerald-500/20 p-5 space-y-2.5">
+          <div class="font-mono text-[11px] uppercase text-emerald-400">Gate Deliverables</div>
+          <ul class="space-y-2 text-xs text-slate-200 font-medium">
+            ${g.deliverables.map(del => `<li class="flex items-start gap-2"><span class="text-emerald-400">✓</span><span>${del}</span></li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.gate-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.gate-tab').forEach(t => {
+          t.classList.remove('active', 'border-sky-400/50', 'bg-sky-400/10');
+          t.classList.add('border-white/10', 'bg-white/[0.02]');
+          t.querySelector('div').classList.remove('text-sky-400');
+          t.querySelector('div').classList.add('text-slate-400');
+        });
+        tab.classList.add('active', 'border-sky-400/50', 'bg-sky-400/10');
+        tab.classList.remove('border-white/10', 'bg-white/[0.02]');
+        tab.querySelector('div').classList.add('text-sky-400');
+        tab.querySelector('div').classList.remove('text-slate-400');
+        renderGateDetail(Number(tab.dataset.gate));
+      });
+    });
+
+    // Renders uploaded image if present in ./images/, otherwise shows graceful SVG fallback
+    function mediaMarkup(imgSrc, svgMarkup, altText) {
+      return `
+        <img src="${imgSrc}" alt="${altText}" class="w-full h-full object-cover"
+             onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';" />
+        <div style="display:none; width:100%; height:100%;">${svgMarkup}</div>
+      `;
+    }
+
+    function attachSliderLogic(containerEl, topLayerEl, dividerEl, handleEl) {
+      let dragging = false;
+
+      function updatePosition(clientX) {
+        const rect = containerEl.getBoundingClientRect();
+        if (!rect.width) return;
+        let pct = ((clientX - rect.left) / rect.width) * 100;
+        pct = Math.max(5, Math.min(95, pct));
+        topLayerEl.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        dividerEl.style.left = `${pct}%`;
+        handleEl.style.left = `${pct}%`;
+      }
+
+      containerEl.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        e.stopPropagation();
+        updatePosition(e.clientX);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        updatePosition(e.clientX);
+      });
+
+      window.addEventListener('pointerup', () => {
+        dragging = false;
+      });
+    }
+
+    const projectGrid = document.getElementById('projectGrid');
+
+    function renderProjects() {
+      projectGrid.innerHTML = projects.map((p, idx) => `
+        <article class="bento-card project-card rounded-2xl overflow-hidden flex flex-col cursor-pointer" data-category="${p.category}" data-idx="${idx}">
+          <div class="compare-container" id="compare-${idx}">
+            <div class="compare-layer">
+              ${mediaMarkup(p.realImg, p.realSvg, p.title + ' — Real Hardware')}
+            </div>
+            <div class="compare-layer compare-top" id="compare-top-${idx}">
+              ${mediaMarkup(p.cadImg, p.cadSvg, p.title + ' — 3D CAD')}
+            </div>
+            <div class="compare-divider" id="compare-div-${idx}"></div>
+            <div class="compare-handle" id="compare-hdl-${idx}">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15L12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" transform="rotate(90 12 12)" />
+              </svg>
+            </div>
+            <span class="absolute top-2.5 left-2.5 z-20 px-2 py-0.5 rounded bg-slate-950/85 border border-sky-400/30 font-mono text-[10px] text-sky-300 pointer-events-none">
+              3D CAD
+            </span>
+            <span class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded bg-slate-950/85 border border-emerald-400/30 font-mono text-[10px] text-emerald-300 pointer-events-none">
+              REAL HARDWARE
+            </span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="font-mono text-[11px] text-sky-400 uppercase tracking-wider">${p.catLabel}</div>
+              <h3 class="font-display text-xl font-bold text-white mt-1 leading-snug">${p.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">${p.summary}</p>
+            </div>
+
+            <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex flex-wrap gap-1.5">
+                ${p.tags.map(t => `<span class="px-2 py-0.5 rounded bg-white/5 text-[11px] font-mono text-slate-300">${t}</span>`).join('')}
+              </div>
+              <span class="text-xs font-medium text-sky-300 hover:underline">Case Study →</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      projects.forEach((_, idx) => {
+        attachSliderLogic(
+          document.getElementById(`compare-${idx}`),
+          document.getElementById(`compare-top-${idx}`),
+          document.getElementById(`compare-div-${idx}`),
+          document.getElementById(`compare-hdl-${idx}`)
+        );
+      });
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.compare-container')) return;
+          openCaseStudy(projects[Number(card.dataset.idx)]);
+        });
+      });
+    }
+
+    // Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-white', 'text-slate-950');
+          b.classList.add('bg-white/5', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-white', 'text-slate-950');
+        btn.classList.remove('bg-white/5', 'text-slate-300');
+
         const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
         });
       });
     });
 
+    // Modal Case Study
     const modal = document.getElementById('projectModal');
-    const closeModal = document.getElementById('closeModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
 
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        document.getElementById('modalTitle').textContent = card.dataset.title;
-        document.getElementById('modalCadImg').src = card.dataset.cad;
-        document.getElementById('modalRealImg').src = card.dataset.real;
-        document.getElementById('modalChallenge').textContent = card.dataset.challenge;
-        document.getElementById('modalApproach').textContent = card.dataset.approach;
-        document.getElementById('modalOutcome').textContent = card.dataset.outcome;
-        modal.classList.add('open');
-      });
+    function openCaseStudy(proj) {
+      document.getElementById('modalCat').textContent = proj.catLabel;
+      document.getElementById('modalTitle').textContent = proj.title;
+      document.getElementById('modalRealLayer').innerHTML = mediaMarkup(proj.realImg, proj.realSvg, proj.title + ' — Real Hardware');
+      document.getElementById('modalCadLayer').innerHTML = mediaMarkup(proj.cadImg, proj.cadSvg, proj.title + ' — 3D CAD');
+      document.getElementById('modalChallenge').textContent = proj.challenge;
+      document.getElementById('modalApproach').textContent = proj.approach;
+      document.getElementById('modalOutcome').textContent = proj.outcome;
+      document.getElementById('modalImgHint').textContent = `${proj.cadImg} ↔ ${proj.realImg}`;
+
+      const topLayer = document.getElementById('modalCadLayer');
+      const divider = document.getElementById('modalDivider');
+      const handle = document.getElementById('modalHandle');
+      topLayer.style.clipPath = 'inset(0 50% 0 0)';
+      divider.style.left = '50%';
+      handle.style.left = '50%';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    attachSliderLogic(
+      document.getElementById('modalCompare'),
+      document.getElementById('modalCadLayer'),
+      document.getElementById('modalDivider'),
+      document.getElementById('modalHandle')
+    );
+
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     });
 
-    closeModal.addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') modal.classList.remove('open');
+      if (e.key === 'Escape') {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     });
+
+    // Continuous Kinematic Linkage Solver for Billet Monoshock Swingarm
+    (function initFlexibleMonoshockKinematics() {
+      const shockGroup = document.getElementById('monoshockAssembly');
+      const coilGroup = document.getElementById('shockCoilGroup');
+      const shaftLine = document.getElementById('shockShaftLine');
+      const bodyTube = document.getElementById('shockBodyTube');
+      const lowerEye = document.getElementById('shockLowerEye');
+      if (!shockGroup || !coilGroup) return;
+
+      const upperMount = { x: 76, y: 34 };
+      const pivot = { x: 48, y: 118 };
+      const localAnchor = { x: 94, y: 96 };
+      const coilCount = 6;
+
+      const coilPaths = [];
+      for (let i = 0; i < coilCount; i++) {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#facc15');
+        path.setAttribute('stroke-width', '1.85');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        coilGroup.appendChild(path);
+        coilPaths.push(path);
+      }
+
+      const startTime = performance.now();
+
+      function updateShock(now) {
+        const elapsedSec = (now - startTime) / 1000;
+        const phase = (elapsedSec % 3.6) / 3.6;
+        const eased = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+        const swingDeg = -6 + eased * 13;
+        const rad = (swingDeg * Math.PI) / 180;
+
+        const dx = localAnchor.x - pivot.x;
+        const dy = localAnchor.y - pivot.y;
+        const lowerX = pivot.x + dx * Math.cos(rad) - dy * Math.sin(rad);
+        const lowerY = pivot.y + dx * Math.sin(rad) + dy * Math.cos(rad);
+
+        const vx = lowerX - upperMount.x;
+        const vy = lowerY - upperMount.y;
+        const length = Math.hypot(vx, vy);
+        const angleDeg = (Math.atan2(vy, vx) * 180) / Math.PI - 90;
+
+        shockGroup.setAttribute(
+          'transform',
+          `translate(${upperMount.x.toFixed(2)}, ${upperMount.y.toFixed(2)}) rotate(${angleDeg.toFixed(2)})`
+        );
+
+        const usableLen = Math.max(24, length);
+        shaftLine.setAttribute('y2', usableLen.toFixed(2));
+        lowerEye.setAttribute('cy', usableLen.toFixed(2));
+
+        const bodyLen = Math.min(22, usableLen * 0.44);
+        bodyTube.setAttribute('height', bodyLen.toFixed(2));
+
+        const springStart = 9;
+        const springEnd = Math.max(springStart + 10, usableLen - 7);
+        const springSpan = springEnd - springStart;
+        const pitch = springSpan / coilCount;
+
+        for (let i = 0; i < coilCount; i++) {
+          const y0 = springStart + i * pitch;
+          const y1 = y0 + pitch * 0.48;
+          const y2 = y0 + pitch;
+          coilPaths[i].setAttribute(
+            'd',
+            `M -6.2 ${y0.toFixed(2)} L 6.2 ${y1.toFixed(2)} L -6.2 ${y2.toFixed(2)}`
+          );
+        }
+
+        requestAnimationFrame(updateShock);
+      }
+
+      requestAnimationFrame(updateShock);
+    })();
+
+    renderProjects();
+    renderGateDetail(0);
   </script>
 </body>
 </html>
