@@ -53,6 +53,19 @@
       overflow-x: hidden;
     }
 
+    /* Casual copy/drag deterrence on visual showcase sections */
+    .protected-view {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .protected-view img,
+    .protected-view svg {
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
     h1, h2, h3, h4, .brand-font {
       font-family: "Space Grotesk", sans-serif;
       letter-spacing: -0.02em;
@@ -139,7 +152,7 @@
 
     /* Hero */
     .hero {
-      padding: 56px 0 36px;
+      padding: 52px 0 32px;
     }
 
     .hero-card {
@@ -211,12 +224,12 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: var(--radius-sm);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #04101a;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       border: none;
       cursor: pointer;
     }
@@ -225,18 +238,19 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       font-weight: 500;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
     .btn-ghost:hover {
       border-color: var(--border-accent);
+      color: var(--accent);
     }
 
     .hero-metrics {
@@ -283,7 +297,7 @@
 
     .profile-frame {
       position: relative;
-      aspect-ratio: 4 / 3.8;
+      aspect-ratio: 4 / 3.7;
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -358,7 +372,7 @@
 
     /* Sections */
     section {
-      padding: 44px 0;
+      padding: 40px 0;
     }
 
     .section-head {
@@ -367,7 +381,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .section-tag {
@@ -385,40 +399,35 @@
 
     .section-desc {
       color: var(--text-secondary);
-      max-width: 60ch;
-      font-size: 0.95rem;
+      max-width: 62ch;
+      font-size: 0.94rem;
     }
 
-    /* Grids */
-    .motion-grid,
-    .two-col-grid {
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* Kinematic Animations Stage */
+    .motion-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
-    .three-col-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    .motion-card-wide {
+      grid-column: 1 / -1;
     }
 
-    @media (max-width: 920px) {
-      .three-col-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 820px) {
-      .motion-grid,
-      .two-col-grid {
+    @media (max-width: 860px) {
+      .motion-grid {
         grid-template-columns: 1fr;
       }
-    }
-
-    @media (max-width: 640px) {
-      .three-col-grid {
-        grid-template-columns: 1fr;
+      .motion-card-wide {
+        grid-column: auto;
       }
     }
 
@@ -426,7 +435,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 22px;
       backdrop-filter: blur(14px);
       min-width: 0;
     }
@@ -436,7 +445,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .badge {
@@ -450,14 +459,14 @@
     }
 
     .sim-stage {
-      height: 170px;
+      height: 175px;
       border-radius: var(--radius-md);
-      background: rgba(7, 10, 18, 0.85);
+      background: rgba(7, 10, 18, 0.88);
       border: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       overflow: hidden;
     }
 
@@ -474,7 +483,25 @@
       cursor: pointer;
     }
 
-    /* Photo Gallery */
+    /* Photo & Work Grids */
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .three-col-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .three-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .photo-card {
       padding: 16px;
       display: flex;
@@ -517,11 +544,10 @@
     }
 
     .photo-hint {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
     }
 
-    /* Filter Bar & Specs */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -585,28 +611,6 @@
       color: var(--text-secondary);
     }
 
-    /* CAD Table / Cards */
-    .cad-row {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .cad-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
-    .cad-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
     footer {
       border-top: 1px solid var(--border-subtle);
       padding: 32px 0 48px;
@@ -633,10 +637,9 @@
       </a>
       <nav class="nav-links">
         <a href="#kinematics">Kinematics</a>
-        <a href="#gallery">Photos</a>
-        <a href="#hardware">Hardware</a>
-        <a href="#cad-vault">CAD / STEP</a>
-        <a href="#contact" class="nav-cta">Get in Touch</a>
+        <a href="#gallery">Visuals</a>
+        <a href="#hardware">Work &amp; EV</a>
+        <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
@@ -649,30 +652,31 @@
             <div class="eyebrow mono">MECHANICAL DESIGN &bull; EV ARCHITECTURE &bull; CAE</div>
             <h1>Engineering <span>Two-Wheeler EV</span> Structures &amp; Tooling.</h1>
             <p class="hero-sub">
-              Mechanical Design Engineer specializing in end-to-end electric two-wheeler chassis architecture, CNC-milled 6061-T6 structural parts, welding &amp; tube-bending fixtures, and structural FEA validation.
+              Mechanical Design Engineer with 4.5+ years in electric two-wheeler architecture and structural design—covering double-cradle, trellis &amp; battery-integrated chassis concepts, tubular &amp; milled 6061-T6 swingarms, cast-to-CNC triple clamps, welding &amp; LRA tube-bending fixtures, and structural FEA.
             </p>
             <div class="hero-actions">
-              <a href="#cad-vault" class="btn-primary">CAD &amp; STEP Files</a>
-              <a href="#gallery" class="btn-ghost mono">Hardware Photos</a>
+              <a href="#kinematics" class="btn-primary">Kinematics Stage</a>
+              <a href="#gallery" class="btn-ghost mono">Visual Showcase</a>
+              <a href="#hardware" class="btn-ghost mono">Engineering Work</a>
             </div>
             <div class="hero-metrics">
               <div class="metric-box">
                 <div class="metric-val">4.5+ Yrs</div>
-                <div class="metric-lbl">EV Startup &amp; R&amp;D</div>
+                <div class="metric-lbl">EV Startup Design</div>
               </div>
               <div class="metric-box">
-                <div class="metric-val">6061-T6</div>
-                <div class="metric-lbl">Cast-to-CNC Parts</div>
+                <div class="metric-val">Al 6061-T6</div>
+                <div class="metric-lbl">Cast &rarr; Billet CNC</div>
               </div>
               <div class="metric-box">
                 <div class="metric-val">ASME Y14.5</div>
-                <div class="metric-lbl">GD&amp;T, DFMA &amp; Jigs</div>
+                <div class="metric-lbl">GD&amp;T, FEA &amp; Fixtures</div>
               </div>
             </div>
           </div>
 
-          <aside class="profile-panel">
-            <!-- Set img src="assets/profile.jpg" and add class "has-photo" to #profileFrame -->
+          <aside class="profile-panel protected-view">
+            <!-- Set src="assets/images/profile.jpg" and add class "has-photo" when uploaded -->
             <div class="profile-frame" id="profileFrame">
               <img src="" alt="Harsha K V" />
               <div class="profile-placeholder">
@@ -684,7 +688,7 @@
               </div>
             </div>
             <div class="profile-caption">
-              <span class="status-pill">Open to Design / CAE</span>
+              <span class="status-pill">Design &amp; CAE Engineer</span>
               <span class="mono">harsha2740.github.io</span>
             </div>
           </aside>
@@ -692,109 +696,177 @@
       </div>
     </section>
 
-    <section id="kinematics">
+    <section id="kinematics" class="protected-view">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-tag mono">01 // Interactive Kinematics</div>
-            <h2 class="section-title">Suspension &amp; Steering Geometry</h2>
+            <div class="section-tag mono">01 // Interactive Kinematics &amp; Dynamics</div>
+            <h2 class="section-title">Swingarm, Chassis, Suspension, Triple Clamp &amp; Steering</h2>
           </div>
           <p class="section-desc">
-            Adjust sliders to preview monoshock wheel travel and steering rake angle response.
+            View-only interactive motion preview for swingarm arc travel, monoshock damper compression, triple-clamp geometry, steering lock, and chassis load response.
           </p>
+        </div>
+
+        <div class="stage-toolbar">
+          <button class="btn-primary mono" id="toggleAutoBtn" type="button">Pause Auto Motion</button>
+          <button class="btn-ghost mono" id="resetSimBtn" type="button">Reset Sliders</button>
         </div>
 
         <div class="motion-grid">
           <div class="card">
             <div class="card-header">
-              <h3>Monoshock Swingarm Travel</h3>
-              <span class="badge mono" id="travelReadout">Travel: 45 mm</span>
+              <h3>1. Swingarm Arc</h3>
+              <span class="badge mono" id="swingarmReadout">Arc: +4.0&deg;</span>
             </div>
             <div class="sim-stage">
-              <svg viewBox="0 0 360 150" width="100%" height="100%">
-                <line x1="20" y1="132" x2="340" y2="132" stroke="rgba(148,163,184,0.22)" stroke-width="1" stroke-dasharray="4 4" />
-                <circle cx="80" cy="85" r="7" fill="#38bdf8" />
-                <line id="shockLine" x1="125" y1="32" x2="155" y2="85" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
-                <line id="armLine" x1="80" y1="85" x2="265" y2="85" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round" />
-                <circle id="wheelCircle" cx="265" cy="85" r="34" fill="none" stroke="#22d3ee" stroke-width="3" />
-                <circle id="axleDot" cx="265" cy="85" r="5" fill="#10b981" />
+              <svg viewBox="0 0 360 155" width="100%" height="100%">
+                <line x1="20" y1="136" x2="340" y2="136" stroke="rgba(148,163,184,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+                <circle cx="82" cy="86" r="7" fill="#38bdf8" />
+                <line id="armTop" x1="82" y1="81" x2="262" y2="81" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
+                <line id="armBot" x1="82" y1="91" x2="262" y2="91" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+                <circle id="swingWheel" cx="262" cy="86" r="32" fill="none" stroke="#22d3ee" stroke-width="3" />
+                <circle id="swingAxle" cx="262" cy="86" r="5" fill="#10b981" />
               </svg>
             </div>
             <div class="sim-controls">
-              <label for="travelSlider" class="mono">Compression</label>
-              <input id="travelSlider" type="range" min="0" max="100" value="35" style="flex: 1;" />
+              <label for="swingSlider" class="mono">Swing</label>
+              <input id="swingSlider" type="range" min="0" max="100" value="40" style="flex: 1;" />
             </div>
           </div>
 
           <div class="card">
             <div class="card-header">
-              <h3>Triple Clamp Rake Angle</h3>
-              <span class="badge mono" id="rakeReadout">Rake: 24.0&deg;</span>
+              <h3>2. Monoshock Suspension</h3>
+              <span class="badge mono" id="suspReadout">Stroke: 32 mm</span>
             </div>
             <div class="sim-stage">
-              <svg viewBox="0 0 360 150" width="100%" height="100%">
-                <line x1="20" y1="132" x2="340" y2="132" stroke="rgba(148,163,184,0.22)" stroke-width="1" stroke-dasharray="4 4" />
-                <g id="forkGroup" transform="rotate(24 165 35)">
-                  <line x1="165" y1="20" x2="165" y2="136" stroke="rgba(56,189,248,0.35)" stroke-width="1.5" stroke-dasharray="4 3" />
-                  <rect x="157" y="34" width="16" height="8" rx="2" fill="#38bdf8" />
-                  <rect x="157" y="56" width="16" height="8" rx="2" fill="#38bdf8" />
-                  <line x1="172" y1="28" x2="172" y2="112" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" />
-                  <circle cx="172" cy="112" r="22" fill="none" stroke="#10b981" stroke-width="2.5" />
+              <svg viewBox="0 0 360 155" width="100%" height="100%">
+                <line x1="60" y1="22" x2="145" y2="22" stroke="#64748b" stroke-width="5" stroke-linecap="round" />
+                <line id="damperBody" x1="115" y1="22" x2="178" y2="98" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" />
+                <polyline id="springCoil" points="122,36 136,42 124,50 140,58 128,66 144,74 134,82" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" />
+                <line id="suspArm" x1="78" y1="108" x2="275" y2="98" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" />
+                <circle id="suspWheel" cx="275" cy="98" r="30" fill="none" stroke="#22d3ee" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="sim-controls">
+              <label for="suspSlider" class="mono">Bump</label>
+              <input id="suspSlider" type="range" min="0" max="100" value="35" style="flex: 1;" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>3. Triple Clamp &amp; Forks</h3>
+              <span class="badge mono" id="clampReadout">Rake: 24.5&deg;</span>
+            </div>
+            <div class="sim-stage">
+              <svg viewBox="0 0 360 155" width="100%" height="100%">
+                <line x1="20" y1="136" x2="340" y2="136" stroke="rgba(148,163,184,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+                <g id="clampAnimGroup" transform="rotate(24.5 165 34)">
+                  <rect x="155" y="34" width="20" height="9" rx="2" fill="#38bdf8" />
+                  <rect x="155" y="60" width="20" height="9" rx="2" fill="#38bdf8" />
+                  <line x1="173" y1="26" x2="173" y2="112" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="173" cy="112" r="20" fill="none" stroke="#22d3ee" stroke-width="2.5" />
                 </g>
               </svg>
             </div>
             <div class="sim-controls">
-              <label for="rakeSlider" class="mono">Head Angle</label>
-              <input id="rakeSlider" type="range" min="20" max="29" step="0.5" value="24" style="flex: 1;" />
+              <label for="clampSlider" class="mono">Angle</label>
+              <input id="clampSlider" type="range" min="20" max="29" step="0.5" value="24.5" style="flex: 1;" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>4. Steering Lock &amp; Trail</h3>
+              <span class="badge mono" id="steerReadout">Lock: +18&deg;</span>
+            </div>
+            <div class="sim-stage">
+              <svg viewBox="0 0 360 155" width="100%" height="100%">
+                <g id="steerGroup" transform="translate(180 78) rotate(18)">
+                  <line x1="-68" y1="-22" x2="68" y2="-22" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
+                  <line x1="0" y1="-22" x2="0" y2="42" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+                  <rect x="-6" y="18" width="12" height="44" rx="4" fill="#e2e8f0" />
+                  <circle cx="0" cy="-22" r="5" fill="#10b981" />
+                </g>
+              </svg>
+            </div>
+            <div class="sim-controls">
+              <label for="steerSlider" class="mono">Turn</label>
+              <input id="steerSlider" type="range" min="-35" max="35" value="18" style="flex: 1;" />
+            </div>
+          </div>
+
+          <div class="card motion-card-wide">
+            <div class="card-header">
+              <h3>5. EV Chassis Structural Flex &amp; Load Cycle</h3>
+              <span class="badge mono" id="chassisReadout">Load: 1.8 G</span>
+            </div>
+            <div class="sim-stage">
+              <svg viewBox="0 0 560 155" width="100%" height="100%">
+                <g id="chassisGroup">
+                  <line x1="150" y1="32" x2="365" y2="54" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+                  <line x1="150" y1="32" x2="210" y2="112" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+                  <line x1="210" y1="112" x2="365" y2="96" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round" />
+                  <line x1="365" y1="54" x2="365" y2="96" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" />
+                  <rect x="225" y="56" width="120" height="34" rx="6" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2" />
+                  <text x="285" y="77" text-anchor="middle" fill="#a7f3d0" font-size="11" font-family="JetBrains Mono, monospace">BATTERY PACK</text>
+                </g>
+              </svg>
+            </div>
+            <div class="sim-controls">
+              <label for="chassisSlider" class="mono">Impulse</label>
+              <input id="chassisSlider" type="range" min="0" max="100" value="45" style="flex: 1;" />
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="gallery">
+    <section id="gallery" class="protected-view">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-tag mono">02 // Physical Builds &amp; Fixtures</div>
-            <h2 class="section-title">Hardware &amp; Shop-Floor Photo Gallery</h2>
+            <div class="section-tag mono">02 // Visual Showcase</div>
+            <h2 class="section-title">Hardware &amp; Fixture Images</h2>
           </div>
           <p class="section-desc">
-            Add your photos under <span class="mono">assets/images/</span> and set <span class="mono">src</span> + class <span class="mono">has-photo</span> on each <span class="mono">.photo-box</span>.
+            Display-only image slots—add your photos under <span class="mono">assets/images/</span> and add class <span class="mono">has-photo</span> to each <span class="mono">.photo-box</span>.
           </p>
         </div>
 
         <div class="three-col-grid">
           <div class="card photo-card">
-            <div class="photo-box" id="photo1">
-              <img src="" alt="EV Chassis & Swingarm Assembly" />
-              <div class="photo-hint mono">assets/images/chassis-swingarm.jpg<br />Add class "has-photo" when ready</div>
+            <div class="photo-box" id="gal1">
+              <img src="" alt="EV Chassis & Swingarm" />
+              <div class="photo-hint mono">assets/images/chassis.jpg<br />Add class "has-photo" when added</div>
             </div>
             <div>
               <h3>EV Chassis &amp; Swingarm</h3>
-              <p class="section-desc" style="font-size: 0.84rem;">Frame weldment &amp; suspension geometry build.</p>
+              <p class="section-desc" style="font-size: 0.84rem;">Frame architecture &amp; monoshock swingarm builds.</p>
             </div>
           </div>
 
           <div class="card photo-card">
-            <div class="photo-box" id="photo2">
-              <img src="" alt="CNC Milled 6061-T6 Triple Clamps" />
-              <div class="photo-hint mono">assets/images/triple-clamp.jpg<br />Add class "has-photo" when ready</div>
+            <div class="photo-box" id="gal2">
+              <img src="" alt="Milled 6061-T6 Triple Clamps" />
+              <div class="photo-hint mono">assets/images/triple-clamp.jpg<br />Add class "has-photo" when added</div>
             </div>
             <div>
-              <h3>CNC Triple Clamps</h3>
-              <p class="section-desc" style="font-size: 0.84rem;">Machined 6061-T6 billets and bore inspection.</p>
+              <h3>6061-T6 Triple Clamps</h3>
+              <p class="section-desc" style="font-size: 0.84rem;">Cast-to-CNC milled clamps &amp; bore checks.</p>
             </div>
           </div>
 
           <div class="card photo-card">
-            <div class="photo-box" id="photo3">
-              <img src="" alt="Welding & Tube Bending Fixtures" />
-              <div class="photo-hint mono">assets/images/welding-fixture.jpg<br />Add class "has-photo" when ready</div>
+            <div class="photo-box" id="gal3">
+              <img src="" alt="Welding, LRA Bending & Inspection Jigs" />
+              <div class="photo-hint mono">assets/images/fixtures.jpg<br />Add class "has-photo" when added</div>
             </div>
             <div>
-              <h3>Welding &amp; Bending Fixtures</h3>
-              <p class="section-desc" style="font-size: 0.84rem;">LRA tube-bending gauges &amp; assembly jigs.</p>
+              <h3>Welding, LRA &amp; Inspection Jigs</h3>
+              <p class="section-desc" style="font-size: 0.84rem;">Assembly fixtures, tube-bending jigs &amp; verification gauges.</p>
             </div>
           </div>
         </div>
@@ -805,34 +877,34 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-tag mono">03 // Subsystems &amp; Engineering</div>
-            <h2 class="section-title">EV Hardware &amp; Tooling Scope</h2>
+            <div class="section-tag mono">03 // Mechanical Design &amp; CAE Scope</div>
+            <h2 class="section-title">EV Hardware, Tooling &amp; Simulation</h2>
           </div>
         </div>
 
         <div class="filter-bar">
           <button class="filter-btn active" data-filter="all">All</button>
           <button class="filter-btn" data-filter="chassis">Chassis &amp; Swingarm</button>
-          <button class="filter-btn" data-filter="cnc">CNC &amp; Powertrain</button>
-          <button class="filter-btn" data-filter="fixtures">Jigs &amp; Fixtures</button>
+          <button class="filter-btn" data-filter="cnc">Triple Clamps &amp; Drivetrain</button>
+          <button class="filter-btn" data-filter="fixtures">Jigs, Fixtures &amp; FEA</button>
         </div>
 
         <div class="three-col-grid">
           <article class="card project-card" data-cat="chassis">
             <div>
               <div class="card-header">
-                <h3>EV Frame Architecture</h3>
-                <span class="badge mono">CAD + FEA</span>
+                <h3>EV Frame &amp; Swingarms</h3>
+                <span class="badge mono">Architecture</span>
               </div>
               <ul class="spec-list">
-                <li>Double-cradle, trellis &amp; structural battery pack frames</li>
-                <li>Modal, harmonic &amp; transient structural FEA in ANSYS</li>
-                <li>Packaging clearance, weldment &amp; stiffness trade-offs</li>
+                <li>Double-cradle, trellis &amp; structural battery-integrated frames</li>
+                <li>Tubular &amp; H-type monoshock swingarms plus milled Al 6061-T6</li>
+                <li>IP-rated battery enclosures &amp; basic wire harnessing</li>
               </ul>
             </div>
             <div class="tag-row mono">
               <span class="chip">SolidWorks</span>
-              <span class="chip">ANSYS</span>
+              <span class="chip">CATIA</span>
               <span class="chip">TIG/MIG</span>
             </div>
           </article>
@@ -840,86 +912,40 @@
           <article class="card project-card" data-cat="cnc">
             <div>
               <div class="card-header">
-                <h3>6061-T6 Triple Clamps</h3>
+                <h3>Triple Clamps &amp; Powertrain</h3>
                 <span class="badge mono">Cast &rarr; CNC</span>
               </div>
               <ul class="spec-list">
-                <li>Evolved from casting to solid-block CNC/VMC machining</li>
-                <li>Tight bore tolerances &amp; stack-up checks for fork tubes</li>
-                <li>Weight-optimized pockets validated under load cases</li>
+                <li>Triple clamps evolved from casting to solid-block 6061-T6 milling</li>
+                <li>Steering yokes, motor mounts, sprockets &amp; wheel assemblies</li>
+                <li>Internal &amp; external splines with ISO fits and GD&amp;T (ASME Y14.5)</li>
               </ul>
             </div>
             <div class="tag-row mono">
               <span class="chip">6061-T6</span>
-              <span class="chip">VMC</span>
-              <span class="chip">GD&amp;T</span>
+              <span class="chip">VMC / Wire EDM</span>
+              <span class="chip">DFMA</span>
             </div>
           </article>
 
           <article class="card project-card" data-cat="fixtures">
             <div>
               <div class="card-header">
-                <h3>Welding &amp; LRA Bending Jigs</h3>
-                <span class="badge mono">Tooling</span>
+                <h3>Fixtures &amp; Structural FEA</h3>
+                <span class="badge mono">Tooling + CAE</span>
               </div>
               <ul class="spec-list">
-                <li>Frame welding fixtures with datum locators &amp; clamps</li>
-                <li>Tube-bending fixtures driven by LRA coordinates</li>
-                <li>Dimensional verification gauges &amp; BOM/MBOM control</li>
+                <li>Welding assembly fixtures, LRA tube-bending jigs &amp; verification gauges</li>
+                <li>ANSA, HyperMesh, ANSYS Workbench &amp; APDL (modal, harmonic, transient)</li>
+                <li>Tolerance stack-up, DFMEA, BOM/MBOM &amp; ECN/ECR workflows</li>
               </ul>
             </div>
             <div class="tag-row mono">
-              <span class="chip">LRA Data</span>
-              <span class="chip">Laser Cut</span>
-              <span class="chip">ASME Y14.5</span>
+              <span class="chip">ANSA</span>
+              <span class="chip">ANSYS</span>
+              <span class="chip">LRA Jigs</span>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="cad-vault">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-tag mono">04 // CAD &amp; STEP Repository</div>
-            <h2 class="section-title">Downloadable STEP &amp; CAD Packages</h2>
-          </div>
-          <p class="section-desc">
-            Store <span class="mono">.step</span> / <span class="mono">.stp</span> / <span class="mono">.stl</span> files in <span class="mono">assets/cad/</span> inside your repo so recruiters and engineers can inspect or download them directly.
-          </p>
-        </div>
-
-        <div class="two-col-grid">
-          <div class="card cad-row">
-            <div class="card-header" style="margin-bottom: 4px;">
-              <h3>Triple Clamp Assembly</h3>
-              <span class="badge mono">.STEP</span>
-            </div>
-            <div class="cad-meta mono">
-              <span>Path: assets/cad/triple-clamp-assy.step</span>
-              <span>Mat: Al 6061-T6</span>
-            </div>
-            <div class="cad-actions">
-              <a class="btn-primary mono" href="assets/cad/triple-clamp-assy.step" download>Download STEP</a>
-              <button class="btn-ghost mono copy-url-btn" data-path="assets/cad/triple-clamp-assy.step">Copy Link</button>
-            </div>
-          </div>
-
-          <div class="card cad-row">
-            <div class="card-header" style="margin-bottom: 4px;">
-              <h3>Monoshock Swingarm</h3>
-              <span class="badge mono">.STEP</span>
-            </div>
-            <div class="cad-meta mono">
-              <span>Path: assets/cad/monoshock-swingarm.step</span>
-              <span>Mat: Al / Steel</span>
-            </div>
-            <div class="cad-actions">
-              <a class="btn-primary mono" href="assets/cad/monoshock-swingarm.step" download>Download STEP</a>
-              <button class="btn-ghost mono copy-url-btn" data-path="assets/cad/monoshock-swingarm.step">Copy Link</button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -932,74 +958,180 @@
       </div>
       <div class="mono" style="display: flex; gap: 16px; flex-wrap: wrap;">
         <a href="https://github.com/Harsha2740" target="_blank" rel="noopener">GitHub</a>
-        <a href="#cad-vault">CAD Files</a>
+        <a href="#kinematics">Animations</a>
         <a href="#">Top &uarr;</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const travelSlider = document.getElementById("travelSlider");
-    const travelReadout = document.getElementById("travelReadout");
-    const armLine = document.getElementById("armLine");
-    const wheelCircle = document.getElementById("wheelCircle");
-    const axleDot = document.getElementById("axleDot");
-    const shockLine = document.getElementById("shockLine");
+    const swingSlider = document.getElementById("swingSlider");
+    const swingReadout = document.getElementById("swingarmReadout");
+    const armTop = document.getElementById("armTop");
+    const armBot = document.getElementById("armBot");
+    const swingWheel = document.getElementById("swingWheel");
+    const swingAxle = document.getElementById("swingAxle");
 
-    travelSlider.addEventListener("input", (e) => {
-      const pct = Number(e.target.value);
-      const travelMm = Math.round((pct / 100) * 130);
-      const angleRad = ((10 - (pct / 100) * 22) * Math.PI) / 180;
-      const endX = 80 + Math.cos(angleRad) * 185;
-      const endY = 85 + Math.sin(angleRad) * 185;
+    const suspSlider = document.getElementById("suspSlider");
+    const suspReadout = document.getElementById("suspReadout");
+    const damperBody = document.getElementById("damperBody");
+    const springCoil = document.getElementById("springCoil");
+    const suspArm = document.getElementById("suspArm");
+    const suspWheel = document.getElementById("suspWheel");
 
-      travelReadout.textContent = `Travel: ${travelMm} mm`;
-      armLine.setAttribute("x2", endX.toFixed(1));
-      armLine.setAttribute("y2", endY.toFixed(1));
-      wheelCircle.setAttribute("cx", endX.toFixed(1));
-      wheelCircle.setAttribute("cy", endY.toFixed(1));
-      axleDot.setAttribute("cx", endX.toFixed(1));
-      axleDot.setAttribute("cy", endY.toFixed(1));
-      shockLine.setAttribute("x2", (80 + Math.cos(angleRad) * 78).toFixed(1));
-      shockLine.setAttribute("y2", (85 + Math.sin(angleRad) * 78).toFixed(1));
+    const clampSlider = document.getElementById("clampSlider");
+    const clampReadout = document.getElementById("clampReadout");
+    const clampAnimGroup = document.getElementById("clampAnimGroup");
+
+    const steerSlider = document.getElementById("steerSlider");
+    const steerReadout = document.getElementById("steerReadout");
+    const steerGroup = document.getElementById("steerGroup");
+
+    const chassisSlider = document.getElementById("chassisSlider");
+    const chassisReadout = document.getElementById("chassisReadout");
+    const chassisGroup = document.getElementById("chassisGroup");
+
+    function updateSwing(val) {
+      const pct = Number(val);
+      const deg = ((pct - 50) / 50) * 14;
+      const rad = (deg * Math.PI) / 180;
+      const wx = 82 + Math.cos(rad) * 180;
+      const wy = 86 + Math.sin(rad) * 180;
+
+      swingReadout.textContent = `Arc: ${deg >= 0 ? "+" : ""}${deg.toFixed(1)}°`;
+      armTop.setAttribute("x2", wx.toFixed(1));
+      armTop.setAttribute("y2", (wy - 5).toFixed(1));
+      armBot.setAttribute("x2", wx.toFixed(1));
+      armBot.setAttribute("y2", (wy + 5).toFixed(1));
+      swingWheel.setAttribute("cx", wx.toFixed(1));
+      swingWheel.setAttribute("cy", wy.toFixed(1));
+      swingAxle.setAttribute("cx", wx.toFixed(1));
+      swingAxle.setAttribute("cy", wy.toFixed(1));
+    }
+
+    function updateSusp(val) {
+      const pct = Number(val);
+      const stroke = Math.round((pct / 100) * 90);
+      const drop = (pct / 100) * 24;
+      const wx = 275;
+      const wy = 98 - drop;
+      const dx = 178;
+      const dy = 98 - drop;
+
+      suspReadout.textContent = `Stroke: ${stroke} mm`;
+      damperBody.setAttribute("x2", dx.toFixed(1));
+      damperBody.setAttribute("y2", dy.toFixed(1));
+      suspArm.setAttribute("x2", wx.toFixed(1));
+      suspArm.setAttribute("y2", wy.toFixed(1));
+      suspWheel.setAttribute("cx", wx.toFixed(1));
+      suspWheel.setAttribute("cy", wy.toFixed(1));
+
+      const y1 = 34;
+      const y2 = Math.max(46, dy - 14);
+      const step = (y2 - y1) / 6;
+      const pts = [];
+      for (let i = 0; i <= 6; i++) {
+        const px = i % 2 === 0 ? 124 : 142;
+        const py = y1 + step * i;
+        pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      springCoil.setAttribute("points", pts.join(" "));
+    }
+
+    function updateClamp(val) {
+      const deg = Number(val).toFixed(1);
+      clampReadout.textContent = `Rake: ${deg}°`;
+      clampAnimGroup.setAttribute("transform", `rotate(${deg} 165 34)`);
+    }
+
+    function updateSteer(val) {
+      const deg = Math.round(Number(val));
+      steerReadout.textContent = `Lock: ${deg >= 0 ? "+" : ""}${deg}°`;
+      steerGroup.setAttribute("transform", `translate(180 78) rotate(${deg})`);
+    }
+
+    function updateChassis(val) {
+      const pct = Number(val);
+      const gLoad = (1.0 + (pct / 100) * 2.5).toFixed(1);
+      const dip = ((pct - 50) / 50) * 8;
+      chassisReadout.textContent = `Load: ${gLoad} G`;
+      chassisGroup.setAttribute("transform", `translate(0 ${dip.toFixed(1)})`);
+    }
+
+    swingSlider.addEventListener("input", (e) => updateSwing(e.target.value));
+    suspSlider.addEventListener("input", (e) => updateSusp(e.target.value));
+    clampSlider.addEventListener("input", (e) => updateClamp(e.target.value));
+    steerSlider.addEventListener("input", (e) => updateSteer(e.target.value));
+    chassisSlider.addEventListener("input", (e) => updateChassis(e.target.value));
+
+    let autoPlay = true;
+    let phase = 0;
+    const toggleAutoBtn = document.getElementById("toggleAutoBtn");
+    const resetSimBtn = document.getElementById("resetSimBtn");
+
+    function applyAll(sVal, suVal, cVal, stVal, chVal) {
+      swingSlider.value = sVal;
+      suspSlider.value = suVal;
+      clampSlider.value = cVal;
+      steerSlider.value = stVal;
+      chassisSlider.value = chVal;
+      updateSwing(sVal);
+      updateSusp(suVal);
+      updateClamp(cVal);
+      updateSteer(stVal);
+      updateChassis(chVal);
+    }
+
+    toggleAutoBtn.addEventListener("click", () => {
+      autoPlay = !autoPlay;
+      toggleAutoBtn.textContent = autoPlay ? "Pause Auto Motion" : "Play Auto Motion";
     });
 
-    const rakeSlider = document.getElementById("rakeSlider");
-    const rakeReadout = document.getElementById("rakeReadout");
-    const forkGroup = document.getElementById("forkGroup");
-
-    rakeSlider.addEventListener("input", (e) => {
-      const deg = Number(e.target.value).toFixed(1);
-      rakeReadout.textContent = `Rake: ${deg}°`;
-      forkGroup.setAttribute("transform", `rotate(${deg} 165 35)`);
+    resetSimBtn.addEventListener("click", () => {
+      applyAll(40, 35, 24.5, 18, 45);
     });
 
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const projectCards = document.querySelectorAll(".project-card");
+    setInterval(() => {
+      if (!autoPlay) return;
+      phase += 0.06;
+      const wave = (Math.sin(phase) + 1) / 2;
+      const wave2 = (Math.cos(phase * 0.8) + 1) / 2;
+      applyAll(
+        Math.round(20 + wave * 60),
+        Math.round(15 + wave2 * 70),
+        (21.5 + wave * 6.5).toFixed(1),
+        Math.round(-25 + Math.sin(phase * 0.7) * 25),
+        Math.round(20 + wave * 65)
+      );
+    }, 50);
 
-    filterBtns.forEach((btn) => {
+    applyAll(40, 35, 24.5, 18, 45);
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const filter = btn.dataset.filter;
-        projectCards.forEach((card) => {
+        document.querySelectorAll(".project-card").forEach((card) => {
           card.classList.toggle("hidden", filter !== "all" && card.dataset.cat !== filter);
         });
       });
     });
 
-    document.querySelectorAll(".copy-url-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const fullUrl = new URL(btn.dataset.path, window.location.origin + "/").href;
-        try {
-          await navigator.clipboard.writeText(fullUrl);
-          const prev = btn.textContent;
-          btn.textContent = "Copied!";
-          setTimeout(() => { btn.textContent = prev; }, 1400);
-        } catch (_) {
-          btn.textContent = fullUrl;
-        }
-      });
+    // Basic deterrence against casual right-click / desktop save & inspect shortcuts
+    document.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+      if (
+        e.key === "F12" ||
+        ((e.ctrlKey || e.metaKey) && ["s", "u", "p"].includes(key)) ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(key))
+      ) {
+        e.preventDefault();
+      }
     });
   </script>
 </body>
